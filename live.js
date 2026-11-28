@@ -17,7 +17,7 @@ function cm(m){if(!m)return null;var t=TY[m.type]?m.type:'link',u=ok(m.url);if(!
 var _c=cleanDr;cleanDr=function(){if(!_c())return false;dr.media=(dr.media||[]).slice(0,200).map(cm).filter(Boolean);return true};
 // ---- visitor tracking
 setTimeout(function(){if(ss('mjv'))return;ss('mjv','1');var h='';try{h=new URL(document.referrer).hostname}catch(e){}track('view','',h)},1500);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(a.id==='cwa')track('wa');else if(a.id==='ctg')track('tg');else if(a.id==='send')track('wa','calc')});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(a.id==='cwa'||a.id==='fab')track('wa',a.id==='fab'?'fab':'');else if(a.id==='ctg')track('tg');else if(a.id==='send')track('wa','calc')});
 var _pick=pick;pick=function(i){var it=cur[i];track('search',nz(sq.value).slice(0,40),it&&it.t);_pick(i)};
 // ---- likes inside the work viewer
 var _ol=openLb;openLb=function(i,el){_ol(i,el);var w=cfg.works[i];if(!w)return;track('work',w.id,tx(w,'t'));
@@ -86,6 +86,33 @@ function dLib(){var M=dr.media=dr.media||[],opt=function(s){return Object.keys(T
    +'<div class="qa"><button class="b2" data-y="add">+ إضافة عنصر</button><label class="b2 ul">رفع ملفات (Cloudinary)<input type="file" id="lf" multiple hidden></label></div>'
    +(man.length?'<h3 style="margin-top:1.2rem">من <code>media/library.json</code> (قراءة بس)</h3>'+man.map(function(m){return '<div class="lr ro"><span>'+TY[m.type][0]+'</span><b>'+esc(m.title)+'</b><code>'+esc(m.url)+'</code></div>'}).join(''):'')}
 var _d=draw;draw=function(){if(tab==='inbox'||tab==='activity'||tab==='library'){$$('#atabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===tab)});$('#admb').innerHTML=(tab==='inbox'?dInbox:tab==='activity'?dAct:dLib)()}else _d()};
+// ===== الأدوار والفريق =====
+var ALLOW={admin:['overview','inbox','activity','library','works','text','sections','security','backup'],staff:['inbox']},team=[],teamOn=0;
+function role(){return window.__cpRole||''}
+function okTab(t){var r=role();return r==='owner'||(ALLOW[r]||[]).indexOf(t)>=0}
+var RL={admin:'مشرف',staff:'موظف'};
+function dTeam(){var rows=team.map(function(m){return '<div class="lr"><b dir="ltr" style="flex:1">'+esc(m.id)+'</b><span>'+esc(m.name||'')+'</span><select data-z="role:'+esc(m.id)+'">'+['admin','staff'].map(function(k){return '<option value="'+k+'"'+(k===m.role?' selected':'')+'>'+RL[k]+'</option>'}).join('')+'</select><button class="b2" data-z="rm:'+esc(m.id)+'">حذف</button></div>'}).join('');
+  return '<h3>الفريق والصلاحيات</h3><p class="mt">اعمل المستخدم الأول من Firebase ← Authentication ← Add user، وبعدين اكتب إيميله هنا واختار دوره.<br><b>مشرف:</b> يعدّل الموقع ويدير الطلبات ويشوف النشاط. <b>موظف:</b> الطلبات بس (قراءة وتغيير الحالة).</p>'
+   +'<div class="lr"><input id="tm-e" type="email" dir="ltr" placeholder="email@example.com" maxlength="100"><input id="tm-n" placeholder="الاسم" maxlength="80"><select id="tm-r"><option value="staff">موظف</option><option value="admin">مشرف</option></select><button class="b2" data-z="add">+ إضافة</button></div>'
+   +(rows||'<p class="mt">لسه مفيش أعضاء.</p>')}
+var _g=draw;draw=function(){var r=role();
+  if(r==='owner'&&!at.querySelector('[data-t=team]')){var tb=document.createElement('button');tb.dataset.t='team';tb.textContent='الفريق';at.appendChild(tb);if(!teamOn){teamOn=1;MJ.watch('staff',100,function(a){team=a;if(!adm.hidden&&tab==='team')redraw()})}}
+  if(!okTab(tab)&&tab!=='team')tab=r==='staff'?'inbox':'overview';
+  if(tab==='team'&&r!=='owner')tab='overview';
+  $$('#atabs button').forEach(function(b){b.hidden=!(b.dataset.t==='team'?r==='owner':okTab(b.dataset.t))});
+  var sv=$('#asave');if(sv)sv.hidden=!(r==='owner'||r==='admin');
+  if(tab==='team'){$$('#atabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===tab)});$('#admb').innerHTML=dTeam();return}
+  _g();
+  if(r==='staff'){$$('#admb [data-y^="del:"]').forEach(function(x){x.remove()});$('#admb').insertAdjacentHTML('beforeend','<div class="qa"><button class="b2" data-x="out">تسجيل خروج</button></div>')}
+};
+$('#admb').addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(!b||role()!=='owner')return;var p=b.dataset.z.split(':');
+  if(p[0]==='add'){var em=($('#tm-e').value||'').trim().toLowerCase(),nm=($('#tm-n').value||'').trim().slice(0,80),rl=$('#tm-r').value;
+    if(!/^[^\/@\s]+@[^\/@\s]+\.[^\/@\s]+$/.test(em)||em.length>100){msg('الإيميل مش صحيح',1);return}
+    if(em===String(MRJOO_CONFIG.adminEmail).toLowerCase()){msg('ده إيميل المالك',1);return}
+    MJ.setDoc('staff',em,{role:rl==='admin'?'admin':'staff',name:nm}).then(function(){msg('اتضاف ✓')}).catch(function(){msg('فشلت الإضافة',1)})}
+  else if(p[0]==='rm'){if(confirm('تشيل صلاحيات '+p[1]+'؟'))MJ.del('staff',p[1]).then(function(){msg('اتحذف')}).catch(function(){msg('فشل الحذف',1)})}});
+$('#admb').addEventListener('change',function(e){var d=e.target.dataset&&e.target.dataset.z;if(!d||d.indexOf('role:')!==0||role()!=='owner')return;var id=d.slice(5),m=team.filter(function(x){return x.id===id})[0];
+  MJ.setDoc('staff',id,{role:e.target.value==='admin'?'admin':'staff',name:(m&&m.name)||''}).then(function(){msg('اتغيّر الدور ✓')}).catch(function(){msg('فشل التغيير',1)})});
 $('#admb').addEventListener('click',function(e){var b=e.target.closest('[data-y]');if(!b)return;var p=b.dataset.y.split(':'),M=dr.media=dr.media||[];
   if(p[0]==='st')MJ.update('inbox',p[1],{st:p[2]}).catch(function(){msg('فشل التحديث',1)});
   else if(p[0]==='del'){if(confirm('تمسح الطلب ده؟'))MJ.del('inbox',p[1]).catch(function(){msg('فشل المسح',1)})}

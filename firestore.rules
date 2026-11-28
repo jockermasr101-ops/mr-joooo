@@ -1,7 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() { return request.auth != null && request.auth.token.email == "PASTE_YOUR_EMAIL"; }
+    // ---- الأدوار: owner (إيميل المالك) | admin (مشرف) | staff (موظف) من مجموعة staff/{email}
+    function signed() { return request.auth != null && 'email' in request.auth.token; }
+    function mail() { return request.auth.token.email.lower(); }
+    function owner() { return signed() && mail() == "info.youssef.alaa@gmail.com"; }
+    function hasRole(r) { return signed()
+      && exists(/databases/$(database)/documents/staff/$(mail()))
+      && get(/databases/$(database)/documents/staff/$(mail())).data.role == r; }
+    function admin() { return owner() || hasRole('admin'); }
+    function staff() { return admin() || hasRole('staff'); }
 
     // محتوى الموقع: الكل يقرا، الأدمن بس يكتب
     match /site/config {
@@ -18,7 +26,10 @@ service cloud.firestore {
         && request.resource.data.service is string && request.resource.data.service.size() <= 40
         && request.resource.data.lang is string && request.resource.data.lang.size() <= 2
         && request.resource.data.st == 'new' && request.resource.data.ts == request.time;
-      allow read, update, delete: if admin();
+      allow read: if staff();
+      allow update: if staff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st'])
+        && request.resource.data.st in ['new','read','done'];
+      allow delete: if admin();
     }
 
     // نشاط الزوار (من غير بيانات شخصية)
@@ -38,6 +49,18 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
       allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
       allow delete: if admin();
+    }
+
+    // الفريق: المالك بس هو اللي يضيف ويعدّل ويمسح. كل واحد يقدر يقرا دوره هو بس.
+    match /staff/{id} {
+      allow read: if owner() || (signed() && id == mail());
+      allow create, update: if owner()
+        && id.matches('^[^/@ ]+@[^/@ ]+$') && id == id.lower() && id.size() <= 100
+        && request.resource.data.keys().hasOnly(['role','name','ts'])
+        && request.resource.data.role in ['admin','staff']
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.ts == request.time;
+      allow delete: if owner();
     }
 
     match /{document=**} { allow read, write: if false; }
