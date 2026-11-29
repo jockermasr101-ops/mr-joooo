@@ -92,7 +92,7 @@ function renderAll(){
   h.dataset.ar=T.heroAr;h.dataset.en=T.heroEn||T.heroAr;m.dataset.ar=T.metaAr;m.dataset.en=T.metaEn||T.metaAr;
   var wa=digits(cfg.contact.wa),tg=digits(cfg.contact.tg);
   $('#cwa').href='https://wa.me/'+wa;$('#cwa small').textContent='+'+wa;$('#ctg').href='https://t.me/+'+tg;$('#ctg small').textContent='+'+tg;
-  ['ba','process','price'].forEach(function(id){var off=id==='price'||!!cfg.hide[id];$('#'+id).hidden=off;$$('#menu a[href="#'+id+'"]').forEach(function(a){a.hidden=off})});
+  ['ba','process','price'].forEach(function(id){var off=!!cfg.hide[id];$('#'+id).hidden=off;$$('#menu a[href="#'+id+'"]').forEach(function(a){a.hidden=off})});
   renderRail();renderFlow();buildNav();apply()}
 renderAll();
 // ---------- admin ----------

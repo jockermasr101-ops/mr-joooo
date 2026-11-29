@@ -28,4 +28,54 @@ else d.querySelectorAll('section').forEach(function(s){s.classList.add('fx-in')}
   if(s==='en'&&lang==='ar')b.click();
   b.addEventListener('click',function(){setTimeout(function(){try{localStorage.setItem(K,lang)}catch(e){}},0)});
   try{localStorage.removeItem('mjth')}catch(e){}})();
+
+/* v6: أزرار +/− للحاسبة، روابط الفوتر من إعدادات التواصل، وزر للأعلى */
+(function(){
+function steppers(){d.querySelectorAll('#rows .row').forEach(function(r){var i=r.querySelector('input');if(!i||r.querySelector('.stg'))return;
+  var g=el('div','stg');i.parentNode.insertBefore(g,i);
+  function mk(t,k,l){var b=el('button','stp');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.addEventListener('click',function(e){e.preventDefault();var v=Math.max(0,(+i.value||0)+k),mx=+i.max;if(mx&&v>mx)v=mx;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))});return b}
+  g.appendChild(mk('\u2212',-1,'-1'));g.appendChild(i);g.appendChild(mk('+',1,'+1'))})}
+try{steppers();var rw=d.getElementById('rows');if(rw&&window.MutationObserver)new MutationObserver(steppers).observe(rw,{childList:true})}catch(e){}
+function foot(){try{if(typeof cfg==='undefined'||!cfg.contact)return;var w=String(cfg.contact.wa||'').replace(/\D/g,''),t=String(cfg.contact.tg||'').replace(/\D/g,''),a=d.getElementById('ftwa'),b=d.getElementById('fttg');if(a&&w)a.href='https://wa.me/'+w;if(b&&t)b.href='https://t.me/+'+t}catch(e){}}
+foot();try{if(typeof renderAll==='function'){var ra=renderAll;renderAll=function(){var r=ra.apply(this,arguments);foot();return r}}}catch(e){}
+var up=d.getElementById('toTop');if(up)up.addEventListener('click',function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+})();
+
+/* v7: زر الدعم العائم + لوحة الدعم. الشات من tawk.to (بيتحمّل أول ما الزائر يدوس "دردش") */
+(function(){
+var TAWK='https://embed.tawk.to/6b0cb9957a11e467e28ed611/1k8kr9stp';
+function L(a,e){return (typeof lang!=='undefined'&&lang==='en')?e:a}
+function ic(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var HS='<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/>';
+var X='<path d="M18 6 6 18M6 6l12 12"/>',CH='<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',WA='<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/>',TG='<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',ML='<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>';
+var btn=el('button','sup-b');btn.type='button';btn.id='sup';btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','supp');btn.setAttribute('aria-label',L('الدعم الفني','Support'));
+btn.innerHTML='<span class="i-h">'+ic(HS).replace('width="22" height="22"','width="30" height="30"')+'</span><span class="i-x">'+ic(X).replace('width="22" height="22"','width="30" height="30"')+'</span>';
+var p=el('div','sup-p');p.id='supp';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label',L('الدعم الفني','Support'));
+function card(cls,i,t1,t2,id){return '<'+(id==='sc'?'button type="button"':'a')+' class="'+cls+'" id="'+id+'"'+(id==='sc'?'':' target="_blank" rel="noopener noreferrer"')+'><span class="ic">'+ic(i)+'</span><span><b data-ar="'+t1[0]+'" data-en="'+t1[1]+'">'+L(t1[0],t1[1])+'</b><small data-ar="'+t2[0]+'" data-en="'+t2[1]+'">'+L(t2[0],t2[1])+'</small></span></'+(id==='sc'?'button':'a')+'>'}
+p.innerHTML='<div class="sup-h"><div class="br">MR JOO.</div><h3 data-ar="الدعم الفني" data-en="Support">'+L('الدعم الفني','Support')+'</h3><p data-ar="اسأل عن الخدمات أو الأسعار أو أي مشكلة، وهنرد عليك." data-en="Ask about services, pricing or any issue and we will reply.">'+L('اسأل عن الخدمات أو الأسعار أو أي مشكلة، وهنرد عليك.','Ask about services, pricing or any issue and we will reply.')+'</p></div><div class="sup-c">'
+ +card('pri',CH,['دردش معنا الآن','Chat with us now'],['ابعت رسالتك وهنرد عليك','Send a message and we will reply'],'sc')
+ +card('',WA,['واتساب','WhatsApp'],['كلّمنا مباشرة على واتساب','Message us on WhatsApp'],'swa')
+ +card('',TG,['تيليجرام','Telegram'],['راسلنا على تيليجرام','Message us on Telegram'],'stg')
+ +card('',ML,['إيميل','Email'],['info.youssef.alaa@gmail.com','info.youssef.alaa@gmail.com'],'sml')+'</div>';
+d.body.appendChild(p);d.body.appendChild(btn);
+function links(){try{var f=d.getElementById('fab'),w=p.querySelector('#swa'),t=p.querySelector('#stg'),m=p.querySelector('#sml');if(f&&f.href)w.href=f.href;else w.href='/contact';var tg=(typeof cfg!=='undefined'&&cfg.contact)?String(cfg.contact.tg||'').replace(/\D/g,''):'';t.href=tg?'https://t.me/+'+tg:'/contact';m.href='mailto:info.youssef.alaa@gmail.com'}catch(e){}}
+links();try{if(typeof renderAll==='function'){var r0=renderAll;renderAll=function(){var r=r0.apply(this,arguments);links();return r}}}catch(e){}
+var lb=d.getElementById('lang');if(lb)lb.addEventListener('click',function(){setTimeout(function(){btn.setAttribute('aria-label',L('الدعم الفني','Support'));p.setAttribute('aria-label',L('الدعم الفني','Support'));links()},0)});
+function open_(o){p.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false');if(o){var f=p.querySelector('#sc');if(f)f.focus()}}
+btn.addEventListener('click',function(){open_(p.hidden)});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){open_(false);btn.focus()}});
+d.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!btn.contains(e.target))open_(false)});
+/* tawk.to */
+var state=0;
+function tw(cb){window.Tawk_API=window.Tawk_API||{};
+  if(state===2){cb();return}
+  Tawk_API.onLoad=function(){state=2;try{Tawk_API.hideWidget()}catch(e){}cb()};
+  Tawk_API.onChatMinimized=function(){try{Tawk_API.hideWidget()}catch(e){}};
+  Tawk_API.onChatEnded=function(){try{Tawk_API.hideWidget()}catch(e){}};
+  if(state===0){state=1;window.Tawk_LoadStart=new Date();var s=d.createElement('script');s.async=true;s.src=TAWK;s.charset='UTF-8';s.setAttribute('crossorigin','*');s.onerror=function(){state=0;fail()};d.head.appendChild(s)}}
+function fail(){var b=p.querySelector('#sc b');if(b){b.textContent=L('تعذّر تحميل الشات، جرّب واتساب','Chat failed to load, try WhatsApp');setTimeout(function(){b.textContent=L('دردش معنا الآن','Chat with us now')},5000)}}
+p.querySelector('#sc').addEventListener('click',function(){var b=this.querySelector('b');b.textContent=L('جاري الاتصال...','Connecting...');
+  tw(function(){b.textContent=L('دردش معنا الآن','Chat with us now');try{Tawk_API.showWidget();Tawk_API.maximize()}catch(e){fail()}open_(false)});
+  setTimeout(function(){if(state!==2)fail()},9000)});
+})();
 })();
