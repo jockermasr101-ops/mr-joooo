@@ -1,3 +1,18 @@
+/* ===== الخطوط: Milan Display (عناوين) + Baloo Bhaijaan 2 (نص) ===== */
+@font-face{font-family:MilanD;src:url(/fonts/milan.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:BalooB;src:url(/fonts/baloo.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--ar:BalooB,system-ui,sans-serif;--en:BalooB,system-ui,sans-serif;--disp:MilanD,BalooB,system-ui,sans-serif}
+html,body{font-family:BalooB,system-ui,sans-serif;font-synthesis:none}
+h1,h2,h3,.brand,.fx-foot b,.hcard h1 .over,.fx-stats b,.sg li em,.board .pc em,.fx-tag{font-family:MilanD,BalooB,system-ui,sans-serif!important;font-weight:400;letter-spacing:0}
+body{line-height:1.8}
+/* ===== صفحات منفصلة ===== */
+section[data-off]{display:none!important}
+#dots,.dots{display:none!important}
+section[data-first]{padding-top:calc(7rem + env(safe-area-inset-top,0px))!important;min-height:60vh}
+.fx-foot{background:var(--fx-ink);color:#cfe0ff;padding:2.2rem 1.2rem calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid rgba(188,220,251,.15)}
+.fx-foot b{display:block;font-size:1.6rem;color:#fff;margin-bottom:.8rem}
+.fx-foot nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;margin-bottom:1rem}.fx-foot a{color:#cfe0ff}.fx-foot a:hover{color:var(--fx-amber)}
+.fx-foot p{margin:0;font-size:.85rem;opacity:.7}
 /* ===== MR JOO — طبقة المؤثرات (fx): فواصل الأقسام + حلقات + مقابض التحديد + دبابيس + شخبطة ===== */
 :root{--fx-ink:#0a1033;--fx-paper:#e6e8ef;--fx-blue:#2b3df2;--fx-peri:#8da2ff;--fx-sky:#bcdcfb;--fx-amber:#ffb23e}
 section.fx-has{padding-bottom:calc(72px + 2.4rem)}
