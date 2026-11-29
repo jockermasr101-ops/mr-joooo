@@ -54,3 +54,59 @@ section#hero{background-color:#070b24!important;background-image:radial-gradient
 section.fx-in .fx-scrib path{stroke-dashoffset:0}
 @media(max-width:860px){.fx-r3{display:none}.board .pc{rotate:0!important}.fx-film{height:44px}}
 @media(prefers-reduced-motion:reduce){.fx-ring,.fx-film,.fx-ph,.fx-hline b{animation:none!important}.fx-scrib path{stroke-dashoffset:0;transition:none}}
+
+/* ===== إعادة تصميم v2 ===== */
+/* هيرو: مفتوح بدل الكارت، عنوان واحد قوي */
+html body #hero{padding:calc(5.8rem + env(safe-area-inset-top,0px)) 1.2rem 6.5rem;justify-content:center}
+html body .hcard{background:none;border:0;box-shadow:none;overflow:visible;padding:0;width:min(980px,100%)}
+html body .hcard .wm{color:rgba(255,255,255,.04)}
+html body .hcard .hplay{display:none}
+html body .hcard h1 .over{display:block;font:800 clamp(2.2rem,9.4vw,4.8rem)/1.18 var(--ar);color:#fff;background:none;-webkit-text-fill-color:#fff;letter-spacing:-.01em;text-shadow:none}
+html body .hcard h1 .over em{display:block;font:700 1.12em/1.1 var(--disp);font-style:normal;background:linear-gradient(90deg,var(--fx-amber),#ffd78a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html body .hcard .meta{max-width:38ch;font-size:clamp(1rem,3.3vw,1.2rem);line-height:1.8;color:#cfe0ff;margin:1.1rem auto 1.6rem}
+html body .hcard .cta{display:flex;flex-direction:column;gap:.7rem;align-items:center}
+.fx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:520px;margin:1.6rem auto 0;direction:rtl}
+.fx-stats div{padding:.7rem .4rem;border:1px solid rgba(188,220,251,.2);border-radius:14px;background:rgba(43,61,242,.14);backdrop-filter:blur(6px)}
+.fx-stats b{display:block;font:800 1.7rem/1 var(--en);color:var(--fx-amber)}
+.fx-stats span{display:block;font-size:.78rem;color:#cfe0ff;margin-top:.3rem}
+html body .strip{margin-top:1.8rem}
+/* عناوين الأقسام: بدون صناديق، ثابتة وواضحة */
+html body section h2{font-size:clamp(1.9rem,7vw,3.2rem);line-height:1.25;margin:.4rem 0 1.4rem}
+html body #works h2{position:relative;padding-inline-start:0}
+html body #works h2::after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--fx-amber);margin-top:.7rem}
+/* خدمات: Bento */
+html body .sg{grid-template-columns:1fr 1fr;gap:.8rem}
+html body .sg li{grid-template-columns:1fr;padding:1.1rem;border-radius:22px;min-height:150px;align-content:end;position:relative;overflow:hidden}
+html body .sg li em{position:absolute;top:.8rem;inset-inline-end:1rem;font:800 2rem/1 var(--en);opacity:.35;color:var(--fx-amber)}
+html body .sg li:first-child{grid-column:1/-1;min-height:190px;background:linear-gradient(140deg,#2b3df2,#141c70);border-color:transparent}
+html body .sg li:first-child b{font-size:1.5rem}
+html body .sg li:nth-child(4){grid-column:1/-1;min-height:120px;background:linear-gradient(140deg,rgba(255,178,62,.18),rgba(43,61,242,.12));border-color:rgba(255,178,62,.45)}
+/* دراسات الحالة */
+#cases .fx-cases{display:grid;gap:1rem;grid-template-columns:1fr}
+.fx-case{padding:1.4rem;border-radius:26px;background:linear-gradient(160deg,rgba(43,61,242,.28),rgba(10,16,51,.6));border:1px solid rgba(188,220,251,.2)}
+.fx-tag{display:inline-block;padding:.2rem .8rem;border-radius:99px;background:var(--fx-amber);color:var(--fx-ink);font-weight:800;font-size:.8rem}
+.fx-case h3{font-size:1.4rem;margin:.8rem 0}
+.fx-case dl{margin:0;display:grid;gap:.2rem}
+.fx-case dt{font-weight:800;color:var(--fx-sky);font-size:.85rem;margin-top:.7rem}
+.fx-case dd{margin:0;color:#dbe6ff;line-height:1.7}
+/* آراء العملاء */
+#voices .fx-qs{display:grid;gap:1rem;grid-template-columns:1fr}
+.fx-q{margin:0;padding:1.6rem 1.4rem 1.3rem;border-radius:26px;background:#fff;border:1px solid rgba(10,16,51,.12);box-shadow:0 14px 34px rgba(10,16,51,.1);position:relative}
+.fx-q::before{content:"”";position:absolute;top:-.1rem;inset-inline-start:1.1rem;font:800 4.4rem/1 var(--disp);color:var(--fx-blue);opacity:.25}
+.fx-q blockquote{margin:1rem 0 1rem;font-size:1.08rem;line-height:1.8;color:#1b2150}
+.fx-q figcaption b{display:block;color:var(--fx-ink)}.fx-q figcaption span{font-size:.85rem;color:#5a6390}
+/* طريقة العمل: خط زمني */
+html body .board{grid-template-columns:1fr;gap:0;padding-inline-start:2.6rem;position:relative}
+html body .board>svg{display:none}
+html body .board::before{content:"";position:absolute;inset-block:.6rem;inset-inline-start:.85rem;width:3px;background:linear-gradient(var(--fx-amber),var(--fx-peri),transparent);border-radius:3px}
+html body .board .pc{rotate:0;margin:0 0 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(188,220,251,.2);color:#fff;box-shadow:none;border-radius:20px;padding:1.2rem}
+html body .board .pc h3{color:#fff}html body .board .pc p{color:#cfe0ff}html body .board .pc em{color:var(--fx-amber);font-size:1.6rem}
+html body .board .pc:hover{transform:none;box-shadow:none;border-color:var(--fx-amber)}
+html body .board .pc .fx-pin{top:1.3rem;left:auto;inset-inline-start:calc(-2.6rem + .1rem);translate:0 0;width:24px;height:24px}
+/* قائمة الموبايل: شيل الفراغ + مسافة الأمان + الواتساب */
+html body .msheet nav a[href="#contact"]{grid-column:1/-1}
+html body .msheet{padding-bottom:calc(1.2rem + env(safe-area-inset-bottom,0px) + 12px)}
+html body .fab{width:46px;height:46px;opacity:.92;bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+@media(min-width:860px){#cases .fx-cases,#voices .fx-qs{grid-template-columns:repeat(3,1fr)}html body .sg{grid-template-columns:repeat(2,1fr)}html body .board{padding-inline-start:0;grid-template-columns:repeat(4,1fr);gap:1rem}html body .board::before{display:none}html body .board .pc .fx-pin{top:-12px;inset-inline-start:50%;translate:-50% 0}html body .hcard .cta{flex-direction:row;justify-content:center}}
+html body .board .pc::before,html body .board .pc::after{display:none}
+html body .hcard h1 .over{text-wrap:balance}
