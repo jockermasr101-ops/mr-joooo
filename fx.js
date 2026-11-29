@@ -21,4 +21,11 @@ var PG={hero:'/',ba:'/',voices:'/',works:'/works',library:'/works',services:'/se
 var og=window.goSec;window.goSec=function(id){var e=d.getElementById(id);if(e&&e.hidden&&PG[id]){location.href=PG[id]+'#'+id;return}if(og)og(id)};
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting)x.target.classList.add('fx-in')})},{threshold:.3});d.querySelectorAll('section').forEach(function(s){io.observe(s)})}
 else d.querySelectorAll('section').forEach(function(s){s.classList.add('fx-in')});
+
+/* اللغة: افتراضيًا حسب لغة المتصفح، وبتتحفظ بين الصفحات */
+(function(){var b=d.getElementById('lang');if(!b||typeof lang==='undefined')return;var K='mjlang',s='';try{s=localStorage.getItem(K)||''}catch(e){}
+  if(!s)s=/^ar/i.test(navigator.language||'ar')?'ar':'en';
+  if(s==='en'&&lang==='ar')b.click();
+  b.addEventListener('click',function(){setTimeout(function(){try{localStorage.setItem(K,lang)}catch(e){}},0)});
+  try{localStorage.removeItem('mjth')}catch(e){}})();
 })();

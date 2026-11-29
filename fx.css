@@ -125,3 +125,19 @@ html body .fab{width:46px;height:46px;opacity:.92;bottom:calc(86px + env(safe-ar
 @media(min-width:860px){#cases .fx-cases,#voices .fx-qs{grid-template-columns:repeat(3,1fr)}html body .sg{grid-template-columns:repeat(2,1fr)}html body .board{padding-inline-start:0;grid-template-columns:repeat(4,1fr);gap:1rem}html body .board::before{display:none}html body .board .pc .fx-pin{top:-12px;inset-inline-start:50%;translate:-50% 0}html body .hcard .cta{flex-direction:row;justify-content:center}}
 html body .board .pc::before,html body .board .pc::after{display:none}
 html body .hcard h1 .over{text-wrap:balance}
+
+/* ===== v3: لوجو MR JOO الأصلي + شريط علوي + زرار عائم ===== */
+.brand,.hcard .wm{font-family:Outfit,BalooB,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.01em}
+html body .hcard .wm{position:static;display:block;inset:auto;transform:none;font-size:clamp(4.6rem,24vw,9.5rem);line-height:.92;margin:0 auto .3rem;background:linear-gradient(180deg,#fff 25%,rgba(141,162,255,.55));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:1;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(43,61,242,.35))}
+html body .hcard h1 .over{font-size:clamp(1.7rem,7.4vw,2.8rem);font-family:BalooB,system-ui,sans-serif!important;line-height:1.3}
+html body .hcard h1 .over em{display:inline;font:inherit;font-family:BalooB,system-ui,sans-serif!important;background:none;-webkit-text-fill-color:var(--fx-amber);color:var(--fx-amber)}
+html body .hcard .hk{margin-bottom:.3rem}
+#theme,#seg{display:none!important}
+/* زرار اللغة في الشريط العلوي */
+html body .nav #lang.nlg{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;height:42px;min-width:48px;padding:0 .95rem;border-radius:999px;border:1px solid rgba(188,220,251,.35);background:linear-gradient(135deg,rgba(43,61,242,.55),rgba(141,162,255,.22));color:#fff;font:800 .88rem/1 BalooB,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+html body .nav #lang.nlg::before{content:"";width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'/%3E%3C/svg%3E") center/contain no-repeat}
+html body .nav #lang.nlg:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(43,61,242,.4)}
+/* واتساب العائم: صغير، تحت، بعيد عن المحتوى */
+html body .fab{width:50px;height:50px;opacity:.95;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+body[data-page="contact"] .fab{display:none}
+main>section:last-of-type,.fx-foot{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
