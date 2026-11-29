@@ -1,0 +1,56 @@
+/* ===== MR JOO — طبقة المؤثرات (fx): فواصل الأقسام + حلقات + مقابض التحديد + دبابيس + شخبطة ===== */
+:root{--fx-ink:#0a1033;--fx-paper:#e6e8ef;--fx-blue:#2b3df2;--fx-peri:#8da2ff;--fx-sky:#bcdcfb;--fx-amber:#ffb23e}
+section.fx-has{padding-bottom:calc(72px + 2.4rem)}
+/* خلفية الهيرو: شبكة + توهّج (كانت مسطّحة على الموبايل) */
+section#hero{background-color:#070b24!important;background-image:radial-gradient(60% 45% at 50% 38%,rgba(43,61,242,.35),transparent 70%),linear-gradient(rgba(188,220,251,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(188,220,251,.06) 1px,transparent 1px)!important;background-size:auto,56px 56px,56px 56px!important}
+/* حلقات */
+.fx-ring{position:absolute;border-radius:50%;aspect-ratio:1;background:linear-gradient(135deg,var(--fx-sky),var(--fx-blue) 70%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--t,14px)),#000 calc(100% - var(--t,14px) + 1px));mask:radial-gradient(farthest-side,transparent calc(100% - var(--t,14px)),#000 calc(100% - var(--t,14px) + 1px));pointer-events:none;z-index:0;opacity:.5;animation:fx-dr 14s ease-in-out infinite}
+.fx-r1{width:min(62vw,520px);left:-18%;top:-8%;--t:18px}
+.fx-r2{width:min(46vw,400px);right:-14%;bottom:-10%;--t:14px;animation-delay:-6s}
+.fx-r3{width:min(30vw,240px);right:-6%;top:8%;--t:12px;opacity:.28}
+@keyframes fx-dr{50%{translate:-10px -12px}}
+/* خط الهيرو + نقطة بتتحرك */
+.fx-hline{position:relative;width:min(300px,62%);height:1px;margin:1rem auto .2rem;background:rgba(188,220,251,.35);direction:ltr}
+.fx-hline::before,.fx-hline::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:rgba(188,220,251,.6)}
+.fx-hline::before{left:0}.fx-hline::after{right:0}
+.fx-hline s{position:absolute;top:-3px;width:6px;height:6px;background:var(--fx-sky);rotate:45deg;opacity:.7}
+.fx-hline b{position:absolute;top:-4px;left:0;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12);animation:fx-hd 9s ease-in-out infinite alternate}
+@keyframes fx-hd{to{left:calc(100% - 9px)}}
+/* فواصل بين الأقسام */
+.fx-edge{position:absolute;inset:auto 0 -1px 0;z-index:3;pointer-events:none}
+.fx-torn{height:30px;background:var(--fx-paper);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/26px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/26px 100%}
+.fx-film{height:56px;background-color:var(--fx-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='56'%3E%3Crect x='12' y='7' width='20' height='13' rx='3.5' fill='%23e6e8ef'/%3E%3Crect x='12' y='36' width='20' height='13' rx='3.5' fill='%23e6e8ef'/%3E%3C/svg%3E");background-repeat:repeat-x;animation:fx-film 5s linear infinite;rotate:-1.3deg;scale:1.05;transform-origin:50% 100%}
+.fx-film::after{content:"";position:absolute;inset:100% 0 -60px;background:var(--fx-ink)}
+@keyframes fx-film{to{background-position-x:-44px}}
+.fx-ruler{height:66px;background:var(--fx-paper)}
+.fx-ruler::before{content:"";position:absolute;inset:0 0 auto;height:28px;background-image:repeating-linear-gradient(90deg,rgba(43,61,242,.55) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(43,61,242,.9) 0 2px,transparent 2px 60px);background-size:100% 11px,100% 26px;background-repeat:no-repeat}
+.fx-ruler em{position:absolute;top:31px;translate:-50% 0;font:400 .62rem "Space Mono",ui-monospace,monospace;color:var(--fx-blue);font-style:normal;direction:ltr}
+.fx-ph{position:absolute;top:-16px;bottom:0;left:0;width:2px;background:#5b7bff;box-shadow:0 0 12px #5b7bff;animation:fx-phm 11s linear infinite}
+.fx-ph::before{content:"";position:absolute;top:0;left:-6px;border:solid transparent;border-width:9px 7px 0;border-top-color:#5b7bff}
+.fx-ph b{position:absolute;top:-24px;left:50%;translate:-50% 0;background:#5b7bff;color:#fff;font:700 .62rem "Space Mono",ui-monospace,monospace;padding:.1rem .45rem;border-radius:5px;white-space:nowrap;direction:ltr}
+@keyframes fx-phm{from{left:0}to{left:100%}}
+/* صندوق تحديد بمقابض (زي أدوات التصميم) */
+.fx-cn{position:relative;display:inline-block;align-self:flex-start;padding:.55rem 1.3rem;border:1px solid rgba(43,61,242,.55);background:rgba(43,61,242,.08)}
+.fx-cn>i{position:absolute;width:10px;height:10px;background:var(--fx-sky);border:1.5px solid var(--fx-blue)}
+.fx-cn>i:nth-of-type(1){top:-6px;left:-6px}.fx-cn>i:nth-of-type(2){top:-6px;right:-6px}.fx-cn>i:nth-of-type(3){bottom:-6px;left:-6px}.fx-cn>i:nth-of-type(4){bottom:-6px;right:-6px}
+/* خط تحديد تحت عنوان الخدمات */
+.fx-sel{position:relative;width:min(100%,360px);border-bottom:2px solid var(--fx-peri);margin:.2rem 0 1.1rem;height:0}
+.fx-sel i{position:absolute;bottom:-6.5px;width:11px;height:11px;border-radius:50%;background:var(--fx-peri);border:2px solid #fff}
+.fx-sel i:first-child{inset-inline-start:-5px}.fx-sel i:last-child{inset-inline-end:-5px}
+/* بقع ضوء */
+.fx-blob{position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0}
+.fx-b1{left:-16%;bottom:-24%;width:56vw;height:56vw;max-width:520px;max-height:520px;background:radial-gradient(circle,#7692ff,#1b2cc1 55%,transparent 72%);opacity:.55}
+.fx-b2{right:-14%;bottom:-28%;width:46vw;height:46vw;max-width:420px;max-height:420px;background:radial-gradient(circle,#abd2fa,#7692ff 55%,transparent 72%);opacity:.35}
+#services .sv{position:relative;z-index:1}
+/* بطاقات طريقة العمل: دبوس لامع + ميل خفيف */
+.fx-pin{position:absolute;top:-17px;left:50%;translate:-50% 0;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.95) 0 7%,var(--pc) 32%,#0b1647 135%);box-shadow:0 12px 18px rgba(2,8,34,.35),0 0 24px var(--pc);z-index:3}
+.board .pc{background:linear-gradient(160deg,#fff,#e3e9ff);transition:transform .35s,box-shadow .35s}
+.board .pc:nth-of-type(odd){rotate:-1.2deg}.board .pc:nth-of-type(even){rotate:1.2deg}
+.board .pc:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(10,16,51,.22)}
+/* شخبطة حوالين كلمة "تتشاف" */
+#contact h2 em{position:relative;display:inline-block}
+.fx-scrib{position:absolute;inset:-.2em -.35em;width:calc(100% + .7em);height:calc(100% + .4em);overflow:visible;pointer-events:none}
+.fx-scrib path{fill:none;stroke:var(--fx-amber);stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s .5s ease}
+section.fx-in .fx-scrib path{stroke-dashoffset:0}
+@media(max-width:860px){.fx-r3{display:none}.board .pc{rotate:0!important}.fx-film{height:44px}}
+@media(prefers-reduced-motion:reduce){.fx-ring,.fx-film,.fx-ph,.fx-hline b{animation:none!important}.fx-scrib path{stroke-dashoffset:0;transition:none}}

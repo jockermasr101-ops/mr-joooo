@@ -425,7 +425,8 @@ a.b2{text-decoration:none;display:inline-block}.b2[aria-pressed=true]{background
 .ul{cursor:pointer}
 @media(max-width:640px){.lr{grid-template-columns:1fr 1fr}.lr input:nth-child(3){grid-column:span 2}}
 </style>
-<script src="firebase-config.js" defer></script><script src="cp-shim.js" defer></script>
+<script src="firebase-config.js"></script><script src="cp-shim.js"></script>
+<link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <header class="nav">
@@ -839,6 +840,7 @@ function chk(){if(location.hash!==CP)return;setTimeout(function(){if(!adm.hidden
  note(window.MJ?'مش قادر أوصل لـ Firebase. اتأكد من النت ومن قيم firebase-config.js، ومن إن دومين موقعك مضاف في Authentication ← Authorized domains.':typeof claude==='undefined'?'لوحة التحكم مش متفعّلة على النسخة دي. على Vercel لازم تملا firebase-config.js (الخطوات في SETUP-AR.md)، ونسخة mrjoo-site.zip نسخة عرض بس.':'اللوحة بتفتح بحساب المالك بس. سجّل دخول على claude.ai بحسابك اللي عمل الصفحة وافتح الرابط تاني.')},2800)}
 chk();addEventListener('hashchange',chk)})();
 </script>
-<script src="live.js" defer></script>
+<script src="live.js"></script>
+<script src="fx.js" defer></script>
 </body>
 </html>
