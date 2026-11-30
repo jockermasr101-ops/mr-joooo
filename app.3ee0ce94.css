@@ -676,3 +676,20 @@ html body .ft-cols nav a:hover,html body .ft-cols .ft-ct a:hover{color:var(--fx-
 html body .ft-cols nav a::after,html body .ft-cols nav a::before{display:none!important}
 html body .ft-cols h3{font-size:.9rem!important;font-weight:600!important;color:#8da2ff!important;margin:0 0 .4rem!important;line-height:1.5}
 html body .ft-mark{background:linear-gradient(180deg,rgba(141,162,255,.42),rgba(141,162,255,0) 92%);-webkit-background-clip:text;background-clip:text}
+
+/* v11: أيقونات التواصل الرسمية */
+html body .ft-cols .ft-ct a{display:flex!important;align-items:center;gap:.75rem}
+html body .ft-cols .ft-ct a[hidden]{display:none!important}
+html body .ft-cols .ft-ct a img{width:28px;height:28px;border-radius:8px;flex:none}
+html body .sup-c .ic{background:none;padding:0}
+html body .sup-c .ic img{width:42px;height:42px;border-radius:12px;display:block}
+html body .sup-c .pri .ic{background:rgba(10,16,51,.12)}
+html body .sup-s{display:flex;align-items:center;gap:.7rem;padding:.2rem .3rem 0}
+html body .sup-s[hidden],html body .sup-s a[hidden]{display:none}
+html body .sup-s span{color:#9fb4e8;font-size:.9rem;margin-inline-end:auto}
+html body .sup-c .sup-s a{width:auto;padding:0;border:0;background:none;border-radius:12px}
+html body .sup-s img{width:42px;height:42px;border-radius:12px;display:block}
+
+/* v12: محاذاة روابط الهيدر على الديسكتوب */
+@media(min-width:900px){html body .nav .msheet{height:auto;align-self:center;align-items:center}html body .nav .msheet a{height:auto;align-self:center;display:inline-flex;align-items:center}}
+@media(min-width:900px){html body .nav .msheet{padding:0!important;margin:0!important}}

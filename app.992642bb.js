@@ -16,7 +16,7 @@ var DEF={
  ],
  prices:[2000,5000,70,3500,900,2500],
  text:{heroAr:'مصمم جرافيك ومونتير',heroEn:'Designer & Video Editor',metaAr:'هوية بصرية وسوشيال ميديا وريلز وموشن تخلّي مشروعك يتشاف.',metaEn:'Brand identity, social content, reels and motion that make your business get noticed.'},
- contact:{wa:'201508949635',tg:'201508949635'},
+ contact:{wa:'201508949635',tg:'201508949635',fb:'',ig:''},
  hide:{ba:0,process:0,price:0}
 };
 function merge(d){var o=clone(DEF);if(d&&typeof d==='object'){if(Array.isArray(d.works))o.works=d.works;if(Array.isArray(d.prices))o.prices=d.prices;
@@ -116,7 +116,7 @@ function drawBase(){
       +'<div class="wide"><button class="b1" data-a="okw">'+(edI<0?'أضف العمل':'احفظ التعديل')+'</button> <button class="b2" data-a="cancel">إلغاء</button></div></div>'}
     h+='<input type="file" id="fimg" accept="image/*" hidden><input type="file" id="fvid" accept="video/mp4,video/webm" hidden>'}
   else if(tab==='prices'){h+='<h3>الأسعار (ج.م)</h3><div class="af">'+P.map(function(p,i){return inp('p'+i,p[0],dr.prices[i],'number')}).join('')+'</div>'}
-  else if(tab==='text'){var T=dr.text,C=dr.contact;h+='<h3>النصوص والتواصل</h3><div class="af">'+inp('heroAr','عنوان الصفحة الرئيسية (عربي)',T.heroAr)+inp('heroEn','عنوان الصفحة الرئيسية (English)',T.heroEn)+inp('metaAr','السطر تحت الكاروسيل (عربي)',T.metaAr)+inp('metaEn','السطر تحت الكاروسيل (English)',T.metaEn)+inp('wa','رقم واتساب (مع كود الدولة)',C.wa)+inp('tg','رقم تيليجرام (مع كود الدولة)',C.tg)+'</div>'}
+  else if(tab==='text'){var T=dr.text,C=dr.contact;h+='<h3>النصوص والتواصل</h3><div class="af">'+inp('heroAr','عنوان الصفحة الرئيسية (عربي)',T.heroAr)+inp('heroEn','عنوان الصفحة الرئيسية (English)',T.heroEn)+inp('metaAr','السطر تحت الكاروسيل (عربي)',T.metaAr)+inp('metaEn','السطر تحت الكاروسيل (English)',T.metaEn)+inp('wa','رقم واتساب (مع كود الدولة)',C.wa)+inp('tg','رقم تيليجرام (مع كود الدولة)',C.tg)+inp('fb','رابط فيسبوك (https://...)',C.fb)+inp('ig','رابط إنستجرام (https://...)',C.ig)+'</div>'}
   else{h+='<h3>الأقسام اللي تظهر في الموقع</h3><div class="af">'+[['ba','قبل وبعد'],['process','طريقة العمل']].map(function(x){return '<label style="grid-auto-flow:column;justify-content:start;align-items:center;gap:.6rem"><input type="checkbox" data-k="h_'+x[0]+'"'+(dr.hide[x[0]]?'':' checked')+'> '+x[1]+'</label>'}).join('')+'</div>'}
   b.innerHTML=h}
 function shrink(file,side){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var r=Math.min(1,side/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.82)};im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
@@ -135,7 +135,7 @@ $('#admb').addEventListener('click',function(e){var b=e.target.closest('[data-a]
 $('#admb').addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;var v=e.target.type==='checkbox'?(e.target.checked?1:0):e.target.value;
   if(ed&&tab==='works'){if(k==='ta')ed.t[0]=v;else if(k==='te')ed.t[1]=v;else if(k==='sa')ed.s[0]=v;else if(k==='se')ed.s[1]=v;else if(k==='cat')ed.cat=v;else if(k==='feat')ed.feat=v}
   else if(tab==='prices'){dr.prices[+k.slice(1)]=Math.max(0,+v||0)}
-  else if(tab==='text'){if(k==='wa'||k==='tg')dr.contact[k]=v;else dr.text[k]=v}
+  else if(tab==='text'){if(k==='wa'||k==='tg'||k==='fb'||k==='ig')dr.contact[k]=v;else dr.text[k]=v}
   else if(tab==='sections'){dr.hide[k.slice(2)]=v?0:1}});
 $('#admb').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f||!assets||!ed)return;
   var isImg=e.target.id==='fimg';msg('بيترفع...');
@@ -219,7 +219,7 @@ function cleanDr(){var ok=/^(\/_blob\/|https:\/\/|media\/(?!.*\.\.))/;
     if(!IMG[w.img]&&!ok.test(w.img||''))w.img='cover';if(w.video&&w.video!=='REEL'&&!ok.test(w.video))w.video='';w.feat=w.feat?1:0;return w});
   dr.prices=P.map(function(_,i){return Math.min(1e6,Math.max(0,Math.round(+dr.prices[i]||0)))});
   ['heroAr','heroEn','metaAr','metaEn'].forEach(function(k){dr.text[k]=String(dr.text[k]||'').slice(0,140)});
-  ['wa','tg'].forEach(function(k){dr.contact[k]=digits(dr.contact[k]).slice(0,15)});
+  ['wa','tg'].forEach(function(k){dr.contact[k]=digits(dr.contact[k]).slice(0,15)});['fb','ig'].forEach(function(k){var u=String(dr.contact[k]||'').trim().slice(0,200);dr.contact[k]=/^https:\/\/[^\s"'<>]+$/i.test(u)?u:''});
   if(dr.contact.wa.length<8){msg('رقم واتساب غير صحيح',1);return false}return true}
 // ---- dashboard
 function dirty(){return JSON.stringify(dr)!==JSON.stringify(cfg)}
