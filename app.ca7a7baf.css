@@ -661,7 +661,26 @@ html body .sup-c small{display:block;opacity:.75;font-size:.82rem;margin-top:.1r
 @media(max-width:520px){html body .sup-p{inset-inline:12px;width:auto}}
 @media(prefers-reduced-motion:reduce){html body .sup-p{animation:none}html body .sup-b{transition:none}}
 
-/* v8: مسافة تحت الفوتر عشان زر الدعم ما يغطيش حاجة */
-html body .fx-foot{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
-html body .ft-bar{padding-inline-end:76px}
-html body #toTop{position:static}
+/* v9: فوتر مضغوط + زر للأعلى عائم */
+html body .fx-foot{padding:2rem clamp(.8rem,3vw,2rem) calc(5.2rem + env(safe-area-inset-bottom,0px))}
+html body .ft-t{padding:1.1rem}
+html body .ft-brand p{margin:.5rem 0 .9rem;font-size:.95rem;line-height:1.8}
+html body .ft-nav{flex-direction:row;flex-wrap:wrap;gap:.5rem}
+html body .ft-nav a{padding:.55rem 1rem;border:1px solid rgba(188,220,251,.2);border-radius:99px;background:rgba(255,255,255,.05);font-size:.95rem}
+html body .ft-nav a:last-child{border:1px solid rgba(188,220,251,.2)}
+html body .ft-ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+html body .ft-ct>span{grid-column:1/-1}
+html body .ft-ct a{flex-direction:column;justify-content:center;gap:.35rem;padding:.8rem .3rem;text-align:center;font-size:.9rem}
+html body .ft-ct em{direction:inherit}
+html body .ft-bar{display:block;margin:.9rem auto 0;text-align:center;padding:0}
+html body .ft-bar p{display:inline-block}
+@media(min-width:900px){html body .ft-nav{flex-direction:column;gap:.2rem}html body .ft-nav a{border:0;border-bottom:1px solid rgba(188,220,251,.1);border-radius:0;background:none;padding:.55rem .2rem}html body .ft-nav a:last-child{border:0}html body .ft-ct{display:flex;flex-direction:column}html body .ft-ct a{flex-direction:row;justify-content:flex-start;text-align:start;padding:.7rem .9rem;font-size:1rem}}
+html body .up-b{position:fixed;z-index:59;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:2px solid var(--fx-amber,#ffb23e);background:rgba(10,16,51,.92);color:var(--fx-amber,#ffb23e);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+html body .up-b.on{opacity:1;visibility:visible;transform:none}
+html body .up-b:hover{background:var(--fx-amber,#ffb23e);color:#0a1033}
+html body .up-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html body .up-b{transition:none}}
+
+html body .ft-brand b{direction:ltr;unicode-bidi:isolate;text-align:start}
+html body .ft-brand .btn{color:#0a1033;-webkit-text-fill-color:#0a1033;opacity:1}
+html body .ft-brand b{width:fit-content}

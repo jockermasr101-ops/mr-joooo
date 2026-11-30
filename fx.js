@@ -38,7 +38,10 @@ function steppers(){d.querySelectorAll('#rows .row').forEach(function(r){var i=r
 try{steppers();var rw=d.getElementById('rows');if(rw&&window.MutationObserver)new MutationObserver(steppers).observe(rw,{childList:true})}catch(e){}
 function foot(){try{if(typeof cfg==='undefined'||!cfg.contact)return;var w=String(cfg.contact.wa||'').replace(/\D/g,''),t=String(cfg.contact.tg||'').replace(/\D/g,''),a=d.getElementById('ftwa'),b=d.getElementById('fttg');if(a&&w)a.href='https://wa.me/'+w;if(b&&t)b.href='https://t.me/+'+t}catch(e){}}
 foot();try{if(typeof renderAll==='function'){var ra=renderAll;renderAll=function(){var r=ra.apply(this,arguments);foot();return r}}}catch(e){}
-var up=d.getElementById('toTop');if(up)up.addEventListener('click',function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+var up=el('button','up-b');up.type='button';up.id='toTop';up.setAttribute('aria-label','Back to top');up.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';d.body.appendChild(up);
+up.addEventListener('click',function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+function upv(){up.classList.toggle('on',(window.pageYOffset||d.documentElement.scrollTop)>700)}
+window.addEventListener('scroll',upv,{passive:true});upv();
 })();
 
 /* v7: زر الدعم العائم + لوحة الدعم. الشات من tawk.to (بيتحمّل أول ما الزائر يدوس "دردش") */
