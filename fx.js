@@ -88,4 +88,20 @@ function L(a,e){return (typeof lang!=='undefined'&&lang==='en')?e:a}
 function sync(){[['bn','الاسم','Name'],['bc','طريقة التواصل','Contact'],['bs','الخدمة','Service'],['bm','الرسالة','Message']].forEach(function(x){var e=d.getElementById(x[0]);if(e)e.setAttribute('aria-label',L(x[1],x[2]))})}
 sync();var lb=d.getElementById('lang');if(lb)lb.addEventListener('click',function(){setTimeout(sync,0)});
 })();
+
+/* v13: أي بطاقة لسه نصها "اكتب هنا/اسم العميل" بتفضل مخفية لحد ما تتكتب فعلًا */
+(function(){
+var PH=/اكتب هنا|اسم العميل|النشاط \/ المدينة|Describe the|Write the client|Client name|Business \/ City/;
+function ph(n){var bad=0;n.querySelectorAll('[data-ar],[data-en]').forEach(function(x){if(PH.test((x.getAttribute('data-ar')||'')+' '+(x.getAttribute('data-en')||'')))bad=1});return bad}
+var cs=d.querySelectorAll('.fx-case'),qs=d.querySelectorAll('.fx-q'),sh=0;
+cs.forEach(function(c){if(ph(c))c.hidden=true;else sh++});
+qs.forEach(function(q){if(ph(q))q.hidden=true});
+var cw=d.querySelector('.fx-cases');
+if(cw&&cs.length&&!sh){var e=el('div','fx-empty');e.innerHTML='<span data-ar="بنجهّز دراسات الحالة من شغل حقيقي وهتتضاف هنا قريبًا." data-en="Case studies from real projects are coming soon.">'+L2('بنجهّز دراسات الحالة من شغل حقيقي وهتتضاف هنا قريبًا.','Case studies from real projects are coming soon.')+'</span><br><a href="/works" data-ar="شوف الأعمال" data-en="See the work">'+L2('شوف الأعمال','See the work')+'</a>';cw.appendChild(e)}
+var vs=d.getElementById('voices');if(vs&&qs.length){var any=0;qs.forEach(function(q){if(!q.hidden)any=1});if(!any)vs.hidden=true}
+function L2(a,b){return (typeof lang!=='undefined'&&lang==='en')?b:a}
+})();
+
+/* v13b: في صفحة التواصل مفيش داعي لتكرار زر "ابدأ مشروعك" في الفوتر */
+(function(){if(/\/contact(\.html)?\/?$/.test(location.pathname)){var f=d.querySelector('.ft-cta');if(f)f.hidden=true}})();
 })();

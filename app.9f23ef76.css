@@ -693,3 +693,29 @@ html body .sup-s img{width:42px;height:42px;border-radius:12px;display:block}
 /* v12: محاذاة روابط الهيدر على الديسكتوب */
 @media(min-width:900px){html body .nav .msheet{height:auto;align-self:center;align-items:center}html body .nav .msheet a{height:auto;align-self:center;display:inline-flex;align-items:center}}
 @media(min-width:900px){html body .nav .msheet{padding:0!important;margin:0!important}}
+
+/* v13: نظام موحّد — تباعد وعناوين وألوان الأقسام */
+html body{--sec:clamp(3.5rem,9vw,6rem)}
+html body section[id]:not(#hero){padding-block:var(--sec)!important}
+html body section[data-first]:not(#hero){padding-top:clamp(7rem,20vw,9.5rem)!important}
+html body section[id]:not(#hero) h2{font-size:clamp(1.9rem,6.4vw,3rem);line-height:1.3;margin-block:0 clamp(1.4rem,4vw,2.4rem)}
+html body section[id]:not(#hero) h2::after,html body section[id]:not(#hero) h2::before{display:none!important}
+html body section h2 em{font-style:normal;background:none!important;color:var(--fx-amber,#ffb23e)!important;-webkit-text-fill-color:var(--fx-amber,#ffb23e)!important}
+html body .fx-scrib{display:none!important}
+html body section .lab{margin-bottom:1rem}
+/* فواصل الأقسام: شريط التايم كود بلون داكن بدل الورقي الفاتح */
+html body .fx-edge.fx-ruler{background:transparent!important}
+html body .fx-ruler::before{background-image:repeating-linear-gradient(90deg,rgba(141,162,255,.4) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(141,162,255,.8) 0 2px,transparent 2px 60px)!important}
+html body .fx-ruler em{color:#8da2ff!important}
+/* آراء العملاء: كروت داكنة بدل البيضاء */
+html body .fx-q{background:var(--bt-bg);border:1px solid var(--bt-b);color:#e8ecff;box-shadow:none}
+html body .fx-q blockquote{color:#e8ecff}
+html body .fx-q figcaption b{color:#fff}
+html body .fx-q figcaption span{color:#9fb4e8}
+html body .fx-case{background:var(--bt-bg);border:1px solid var(--bt-b);border-radius:var(--bt-r)}
+/* بطاقات التواصل بأيقونات رسمية */
+html body .sc{display:flex;align-items:center;gap:.9rem}
+html body .sc .sc-i{width:40px;height:40px;border-radius:11px;flex:none}
+html body .sc>div{flex:1;min-width:0}
+html body .fx-empty{border:1px dashed rgba(188,220,251,.3);border-radius:var(--bt-r);padding:2rem 1.2rem;text-align:center;color:#bcdcfb;line-height:1.9}
+html body .fx-empty a{display:inline-flex;margin-top:1rem;padding:.7rem 1.6rem;border-radius:99px;background:var(--fx-amber,#ffb23e);color:#0a1033;font-weight:700}
