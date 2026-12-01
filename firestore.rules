@@ -14,7 +14,11 @@ service cloud.firestore {
     // محتوى الموقع: الكل يقرا، الأدمن بس يكتب
     match /site/config {
       allow read: if true;
-      allow write: if admin() && request.resource.data.works.size() <= 60;
+      allow write: if admin()
+        && request.resource.data.keys().size() <= 20
+        && request.resource.data.get('works', []) is list && request.resource.data.get('works', []).size() <= 60
+        && request.resource.data.get('media', []) is list && request.resource.data.get('media', []).size() <= 300
+        && request.resource.data.get('contact', {}) is map && request.resource.data.get('contact', {}).keys().size() <= 8;
     }
 
     // طلبات الزوار: أي حد يبعت (بشروط)، الأدمن بس يقرا ويدير
@@ -35,6 +39,7 @@ service cloud.firestore {
     // نشاط الزوار (من غير بيانات شخصية)
     match /events/{id} {
       allow create: if request.resource.data.keys().hasOnly(['t','id','lang','m','ts'])
+        && request.resource.data.t is string
         && request.resource.data.t in ['view','work','wa','tg','search','like','form','media']
         && request.resource.data.id is string && request.resource.data.id.size() <= 60
         && request.resource.data.m is string && request.resource.data.m.size() <= 60
@@ -46,8 +51,8 @@ service cloud.firestore {
     // إعجابات الأعمال: الكل يقرا، وأي حد يزوّد العداد 1 بس
     match /likes/{id} {
       allow read: if true;
-      allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
-      allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+      allow create: if id.size() <= 60 && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is int && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n is int && request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 1000000;
       allow delete: if admin();
     }
 

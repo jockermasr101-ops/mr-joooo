@@ -46,11 +46,16 @@ $('#lang').addEventListener('click',function(){setTimeout(function(){rl();ph()},
 // ---- brief form
 var bn=$('#bn'),bc=$('#bc'),bs=$('#bs'),bm=$('#bm'),bh=$('#bh'),bb=$('#bb'),bo=$('#bo');
 function ph(){bn.placeholder=T('اسمك','Your name');bc.placeholder=T('واتساب أو إيميل','WhatsApp or email');bm.placeholder=T('احكيلي عن مشروعك...','Tell me about your project...')}ph();
-bb.onclick=function(){bo.className='bo';if(bh.value)return;var n=bn.value.trim(),c=bc.value.trim(),m=bm.value.trim();
+var t0=Date.now();
+(function(){try{var d0=JSON.parse(ls('mjd')||'null');if(d0&&!bn.value&&!bc.value&&!bm.value){bn.value=d0.n||'';bc.value=d0.c||'';bm.value=d0.m||'';if(d0.s&&bs)bs.value=d0.s}}catch(e){}
+function sv(){try{ls('mjd',JSON.stringify({n:bn.value.slice(0,80),c:bc.value.slice(0,100),m:bm.value.slice(0,1500),s:bs.value}))}catch(e){}}
+[bn,bc,bm,bs].forEach(function(x){x&&x.addEventListener('input',sv);x&&x.addEventListener('change',sv)})})();
+bb.onclick=function(){bo.className='bo';if(bh.value)return;
+  if(Date.now()-t0<4000){bo.textContent=T('استنى ثانية وجرّب تاني.','Please wait a second and try again.');bo.className='bo er';return}var n=bn.value.trim(),c=bc.value.trim(),m=bm.value.trim();
   if(n.length<2||c.length<5||m.length<3){bo.textContent=T('كمّل الاسم وطريقة التواصل والرسالة.','Please fill name, contact and message.');bo.className='bo er';return}
   if(Date.now()-(+ls('mjb')||0)<60000){bo.textContent=T('استنى دقيقة قبل ما تبعت تاني.','Please wait a minute before sending again.');bo.className='bo er';return}
-  bb.disabled=true;MJ.add('inbox',{name:n.slice(0,80),contact:c.slice(0,100),service:bs.value.slice(0,40),msg:m.slice(0,1500),lang:lang,st:'new'}).then(function(){ls('mjb',String(Date.now()));track('form');bn.value=bc.value=bm.value='';
-    var w=digits(cfg.contact.wa);bo.innerHTML=esc(T('وصلني طلبك، هرد عليك قريب.','Got it. I will reply soon.'))+(w?' <a href="https://wa.me/'+w+'" target="_blank" rel="noopener">'+esc(T('كلّمني واتساب','Chat on WhatsApp'))+'</a>':'');bo.className='bo okk'}).catch(function(){bo.textContent=T('حصلت مشكلة. جرّب تاني أو كلّمني واتساب.','Something went wrong. Try again or message me on WhatsApp.');bo.className='bo er'}).then(function(){bb.disabled=false})};
+  bb.disabled=true;MJ.add('inbox',{name:n.slice(0,80),contact:c.slice(0,100),service:bs.value.slice(0,40),msg:m.slice(0,1500),lang:lang,st:'new'}).then(function(){ls('mjb',String(Date.now()));ls('mjd','');track('form');bn.value=bc.value=bm.value='';
+    var w=digits(cfg.contact.wa);bo.innerHTML=esc(T('وصلني طلبك، هرد عليك قريب.','Got it. I will reply soon.'))+(w?' <a href="https://wa.me/'+w+'" target="_blank" rel="noopener">'+esc(T('كلّمني واتساب','Chat on WhatsApp'))+'</a>':'');bo.className='bo okk'}).catch(function(){var w2=digits(cfg.contact.wa),tx=T('أهلاً، اسمي ','Hi, my name is ')+n+' — '+m+' ('+c+')';bo.innerHTML=esc(T('حصلت مشكلة. جرّب تاني، أو ابعت نفس الرسالة واتساب: ','Something went wrong. Try again, or send the same message on WhatsApp: '))+(w2?'<a href="https://wa.me/'+w2+'?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener">'+esc(T('واتساب','WhatsApp'))+'</a>':'');bo.className='bo er'}).then(function(){bb.disabled=false})};
 // ---- dashboard: inbox / activity / library
 var inbox=[],evs=[],ifil='all',first=true,base=document.title;
 var at=$('#atabs'),ov=at.querySelector('[data-t=overview]');
