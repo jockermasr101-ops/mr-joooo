@@ -4,7 +4,10 @@ service cloud.firestore {
 
     // ---- الأدوار: owner (إيميل المالك) | admin (مشرف) | staff (موظف) من مجموعة staff
     function signed() {
-      return request.auth != null && 'email' in request.auth.token && request.auth.token.email_verified == true;
+      // حماية إضافية اختيارية: بعد ما تأكّد إيميل المالك (لوحة التحكم بتبعتلك رابط تأكيد عند الدخول)
+      // استبدل السطر اللي تحت بالسطر المعلّق قدّامه. ما تفعّلوش قبل التأكيد عشان ما تتقفلش على اللوحة.
+      // return request.auth != null && 'email' in request.auth.token && request.auth.token.email_verified == true;
+      return request.auth != null && 'email' in request.auth.token;
     }
     function mail() {
       return request.auth.token.email.lower();
