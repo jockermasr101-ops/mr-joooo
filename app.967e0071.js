@@ -99,11 +99,14 @@ var secs=[],dots=$('#dots'),links=$$('#menu a');
 function buildNav(){secs=$$('main section').filter(function(s){return !s.hidden});
   dots.innerHTML=secs.map(function(s,i){return '<button aria-label="Section '+(i+1)+'"></button>'}).join('');
   $$('#dots button').forEach(function(b,i){b.onclick=function(){secs[i].scrollIntoView({behavior:'smooth'})}})}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>.15)e.target.classList.add('in');
-  if(e.intersectionRatio>.5){var i=secs.indexOf(e.target);$$('#dots button').forEach(function(b,j){b.classList.toggle('on',i===j)});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{threshold:[.15,.5,.8]});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&(e.intersectionRatio>.15||e.intersectionRect.height>innerHeight*.3)){e.target.classList.add('in');document.documentElement.dataset.rvok=1}
+  if(e.intersectionRatio>.5){var i=secs.indexOf(e.target);$$('#dots button').forEach(function(b,j){b.classList.toggle('on',i===j)});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{threshold:[0,.15,.5,.8]});
 $$('main section').forEach(function(s){io.observe(s)});setTimeout(function(){$('#hero').classList.add('in')},50);
+/* شبكة أمان: أي قسم (حتى لو طويل جدًا) بيظهر أول ما يدخل الشاشة، من غير ما يعتمد على نسبة ظهور */
+var swT=0;function sweep(){swT=0;var vh=innerHeight;$$('main section').forEach(function(s){if(s.classList.contains('in'))return;var r=s.getBoundingClientRect();if(r.bottom>vh*.1&&r.top<vh*.85){s.classList.add('in');document.documentElement.dataset.rvok=1}})}
+addEventListener('scroll',function(){if(!swT)swT=requestAnimationFrame(sweep)},{passive:true});addEventListener('load',sweep);setTimeout(sweep,500);
 var tc=$('#tc'),pvt=$('#pvt');
-if(!still)setInterval(function(){if(document.hidden)return;var t=Math.floor(performance.now()/40),p=function(x){return String(x).padStart(2,'0')},v='00:'+p(Math.floor(t/1500)%60)+':'+p(Math.floor(t/25)%60);tc.textContent=v+':'+p(t%25);pvt.textContent=v},80);
+if(!still)setInterval(function(){if(document.hidden)return;var t=Math.floor(performance.now()/40),p=function(x){return String(x).padStart(2,'0')},v='00:'+p(Math.floor(t/1500)%60)+':'+p(Math.floor(t/25)%60);tc.textContent=v+':'+p(t%25);pvt.textContent=v},150);
 // ---------- render everything from cfg ----------
 function renderAll(){
   var T=cfg.text,h=$('#hover'),m=$('#hmeta');
@@ -197,7 +200,7 @@ $('#admbtn').onclick=openAdm;
 function T(a,e){return lang==='ar'?a:e}
 var lastSave=null,lastAct=Date.now();
 // ---- scroll progress
-var prog=$('#prog');addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'},{passive:true});
+var prog=$('#prog');var pT=0;addEventListener('scroll',function(){if(pT)return;pT=requestAnimationFrame(function(){pT=0;var h=document.documentElement,m=h.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'})},{passive:true});
 // ---- smart search (Ctrl/Cmd+K or /)
 function nz(s){return String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
 var CATL={branding:['هوية','Branding'],social:['سوشيال','Social'],video:['فيديو','Video']},SECS=[['hero','الرئيسية','Home'],['works','الشغل','Work'],['services','الخدمات','Services'],['ba','قبل وبعد','Before & after'],['process','طريقة العمل','Process'],['contact','تواصل','Contact']];
