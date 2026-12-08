@@ -27,7 +27,7 @@ else d.querySelectorAll('section').forEach(function(s){s.classList.add('fx-in')}
   if(!s)s=/^ar/i.test(navigator.language||'ar')?'ar':'en';
   if(s==='en'&&lang==='ar')b.click();
   b.addEventListener('click',function(){setTimeout(function(){try{localStorage.setItem(K,lang)}catch(e){}},0)});
-  try{localStorage.removeItem('mjth')}catch(e){}})();
+  })();
 
 /* v6: أزرار +/− للحاسبة، روابط الفوتر من إعدادات التواصل، وزر للأعلى */
 (function(){
@@ -115,4 +115,13 @@ function L2(a,b){return (typeof lang!=='undefined'&&lang==='en')?b:a}
 (function(){
 function fit(){document.querySelectorAll('.hcard .wm,.ft-mark').forEach(function(e){e.style.fontSize='';var box=e.parentElement,max=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft||0)-parseFloat(getComputedStyle(box).paddingRight||0);if(!max)return;var w=e.scrollWidth;if(w>max){var fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.floor(fs*max/w*0.97)+'px'}})}
 window.__fitWm=fit;fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener('resize',fit);window.addEventListener('load',fit);
+})();
+
+/* v20: خطوط جوجل بدون inline handler، وEnter يبعت الفورم، وبديل لو الباك إند مش متفعّل */
+(function(){
+var g=document.getElementById('gf');if(g){var on=function(){g.media='all'};if(g.sheet)on();else g.addEventListener('load',on);setTimeout(on,3000)}
+var bb=document.getElementById('bb');if(!bb)return;
+['bn','bc'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();bb.click()}})});
+if(!window.MJ){bb.addEventListener('click',function(){var bo=document.getElementById('bo'),w=(typeof cfg!=='undefined'&&cfg.contact)?String(cfg.contact.wa||'').replace(/\D/g,''):'';var ar=document.documentElement.lang!=='en';var m=(document.getElementById('bm')||{}).value||'',n=(document.getElementById('bn')||{}).value||'';
+ if(!bo)return;bo.className='bo er';bo.innerHTML=(ar?'الإرسال المباشر مش متاح دلوقتي. ابعت رسالتك على واتساب: ':'Direct sending is unavailable right now. Send your message on WhatsApp: ')+(w?'<a href="https://wa.me/'+w+'?text='+encodeURIComponent((n?n+' — ':'')+m)+'" target="_blank" rel="noopener">'+(ar?'واتساب':'WhatsApp')+'</a>':'')})}
 })();

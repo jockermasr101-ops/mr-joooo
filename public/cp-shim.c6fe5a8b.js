@@ -4,7 +4,7 @@ var C=window.MRJOO_CONFIG||{},F=C.firebase||{};
 if(!F.apiKey||/PASTE/.test(F.apiKey)||/PASTE/.test(C.adminEmail||'PASTE'))return;
 var CP='#cp-w728ciqwzr8l',B='https://www.gstatic.com/firebasejs/10.12.2/',ready=null;
 function load(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-function fb(){return ready||(ready=load(B+'firebase-app-compat.js').then(function(){var L=[load(B+'firebase-auth-compat.js'),load(B+'firebase-firestore-compat.js')];if(C.appCheckKey)L.push(load(B+'firebase-app-check-compat.js'));return Promise.all(L)}).then(function(){firebase.initializeApp(F);if(C.appCheckKey){try{firebase.appCheck().activate(C.appCheckKey,true)}catch(_){}}var a=firebase.auth();try{a.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(_){}return{auth:a,fs:firebase.firestore()}}))}
+function fb(){return ready||(ready=load(B+'firebase-app-compat.js').then(function(){var L=[load(B+'firebase-auth-compat.js'),load(B+'firebase-firestore-compat.js')];if(C.appCheckKey)L.push(load(B+'firebase-app-check-compat.js'));return Promise.all(L)}).then(function(){firebase.initializeApp(F);if(C.appCheckKey){try{firebase.appCheck().activate(C.appCheckKey,true)}catch(_){}}var a=firebase.auth();try{a.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(_){}return{auth:a,fs:firebase.firestore()}}).catch(function(e){ready=null;throw e}))}
 function who(){return fb().then(function(f){return new Promise(function(res){var off=f.auth.onAuthStateChanged(function(u){off();res(u)})})})}
 var last=Date.now();
 // الدور: owner (إيميل المالك) | admin (مشرف) | staff (موظف) — الأدوار الأخرى بتتقرا من staff/{email} والقواعد هي اللي بتفرض الصلاحية فعليًا
@@ -14,7 +14,7 @@ function roleOf(u){var em=u&&u.email?String(u.email).toLowerCase():'';if(!em)ret
 ['pointerdown','keydown'].forEach(function(e){addEventListener(e,function(){last=Date.now()},true)});
 setInterval(function(){if(window.__cpAdmin&&Date.now()-last>30*60e3)window.cpLogout()},30000);
 window.cpLogout=function(){fb().then(function(f){return f.auth.signOut()}).then(function(){location.hash='';location.reload()})};
-window.claude={use:function(n){
+window.cpApi={use:function(n){
   if(n==='user')return Promise.resolve({canEdit:function(){return who().then(roleOf).then(function(r){return !!r}).catch(function(){return false})}});
   if(n==='db')return Promise.resolve({doc:function(p){return{
     set:function(d){return fb().then(function(f){return f.fs.doc(p).set(JSON.parse(JSON.stringify(d)))})},

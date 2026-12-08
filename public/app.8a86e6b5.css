@@ -810,3 +810,15 @@ html body .fx-ruler{container-type:inline-size}
 html body .fx-ph{left:0;animation:fx-phx 11s linear infinite}
 @media(max-width:899px){html body .fx-film,html body .fx-ring,html body .fx-hline b{animation:none!important}}
 @media(prefers-reduced-motion:reduce){html body .fx-ph{animation:none!important}}
+
+/* v20: صفحة الخصوصية + رابط الخصوصية في الفوتر */
+html body .pv{max-width:68ch}
+html body .pv h3{color:var(--fx-amber,#ffb23e);margin:1.8rem 0 .5rem;font-size:1.25rem}
+html body .pv p{line-height:2;color:#dbe6ff;margin:.4rem 0}
+html body .ft-priv{text-align:center;margin:0 0 .5rem}
+html body .ft-priv a{color:#9fb4e8;text-decoration:underline;text-underline-offset:3px}
+html body .ft-priv a:hover{color:var(--fx-amber,#ffb23e)}
+html body #seg,html body #theme{display:none!important}
+/* دراسات الحالة: الرابط مخفي لحد ما تكتب دراسات حقيقية. امسح السطر ده لما تجهز. */
+html body a[href="/cases"]{display:none!important}
+html body .ft-cols nav a[href="/cases"],html body .nav .msheet a[href="/cases"],html body .nav a[href="/cases"]{display:none!important}

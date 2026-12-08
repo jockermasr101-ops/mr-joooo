@@ -1,7 +1,7 @@
 # النشر — اختار طريقة واحدة
 
 ## الطريقة 1: Netlify Drop (أسهل واحدة، من غير GitHub)
-افتح app.netlify.com/drop ← اسحب **الفولدر** (بعد فك الـ zip) وارميه في الصفحة. الموقع بيتنشر في ثواني ويقرا `_headers`.
+الموقع بيتنشر على **Vercel**، والهيدرز (الأمان والكاش) كلها في `vercel.json`. الفولدر اللي بيتنشر هو `public/` بس (محدد في `vercel.json`)، فالملفات الداخلية (القواعد والتوثيق والأدوات) مش بتتنشر. لو كنت رافع نسخة قديمة على GitHub، امسح الملفات القديمة من الجذر وارفع الهيكل الجديد كله.
 
 ## الطريقة 2: Cloudflare Pages (Direct Upload)
 Workers & Pages ← Create ← Pages ← Upload assets ← اسحب الفولدر ← Deploy.
@@ -32,7 +32,7 @@ vercel --prod
 | `vercel.json` رفض | انسخ نص الخطأ وابعته، غالبًا مسافة أو حرف اتضاف بالغلط وانت بتعدل الملف. |
 
 ## بعد ما تنشر (مهم للبحث SEO)
-1. افتح الملفات دي والدومين متظبط على `mr-joo57.vercel.app`، لو غيّرته بدّله: `index.html` (canonical و og:image و JSON-LD)، `robots.txt`، `sitemap.xml`.
+1. الدومين متظبط على `mr-joo57.vercel.app`. لو ربطت دومين خاص شغّل مرة واحدة: `python3 tools/build.py --domain https://دومينك.com` وهو بيبدّله في كل الصفحات والـ sitemap والـ robots.
 2. ادخل Google Search Console ← Add property ← ابعت `sitemap.xml`.
 3. افتح PageSpeed Insights وجرّب الرابط.
 

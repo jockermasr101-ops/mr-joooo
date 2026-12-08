@@ -1,16 +1,41 @@
 #!/usr/bin/env python3
 """
-أداة بناء بسيطة: بتحط hash في اسم ملفات app / fx / live / cp-shim (css وjs)
-وبتحدّث الروابط في كل صفحات الـ HTML. اشتغل بيها بعد أي تعديل في الملفات دي:
+أداة بناء بسيطة للموقع (بتشتغل على فولدر public/):
 
-    python3 tools/build.py
+1) بتحط hash في اسم ملفات app / fx / live / cp-shim (css وjs) وبتحدّث الروابط في كل صفحات الـ HTML،
+   عشان المتصفح يخزّن الملفات سنة، ولما الملف يتغيّر اسمه يتغيّر فالزوار ياخدوا النسخة الجديدة فورًا.
+2) بتغيّر الدومين في كل مكان مرة واحدة (canonical, og, sitemap, robots, security.txt...).
 
-ليه؟ عشان المتصفح يخزّن الملفات سنة كاملة (سريع جدًا)، ولما الملف يتغيّر اسمه يتغيّر
-فالزوار ياخدوا النسخة الجديدة فورًا. الملف firebase-config.js بيفضل باسمه لأنك بتعدّل فيه بإيدك.
+الاستخدام:
+    python3 tools/build.py                          # بعد أي تعديل في ملفات الـ JS/CSS
+    python3 tools/build.py --domain https://mrjoo.com   # لما تربط دومين خاص
 """
 import glob, hashlib, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.chdir(ROOT)
+PUB = os.path.join(ROOT, 'public')
+DOM_FILE = os.path.join(ROOT, 'tools', 'domain.txt')
+os.chdir(PUB)
+
+# ---------- الدومين ----------
+cur = open(DOM_FILE).read().strip() if os.path.exists(DOM_FILE) else 'https://mr-joo57.vercel.app'
+if '--domain' in sys.argv:
+    new_dom = sys.argv[sys.argv.index('--domain') + 1].rstrip('/')
+    if not re.match(r'^https://[A-Za-z0-9.-]+$', new_dom):
+        sys.exit('الدومين لازم يبدأ بـ https:// ومن غير مسار. مثال: https://mrjoo.com')
+    files = glob.glob('*.html') + ['sitemap.xml', 'robots.txt', 'manifest.webmanifest', '.well-known/security.txt']
+    for f in files:
+        if os.path.exists(f):
+            t = open(f, encoding='utf-8').read()
+            t2 = t.replace(cur, new_dom)
+            if t2 != t:
+                open(f, 'w', encoding='utf-8').write(t2)
+    open(DOM_FILE, 'w').write(new_dom)
+    print('الدومين اتغيّر من %s إلى %s' % (cur, new_dom))
+    cur = new_dom
+elif not os.path.exists(DOM_FILE):
+    open(DOM_FILE, 'w').write(cur)
+
+# ---------- hash للملفات ----------
 PREFIXES = ['app', 'fx', 'live', 'cp-shim']
 pages = glob.glob('*.html')
 changed = []
@@ -23,8 +48,7 @@ for pre in PREFIXES:
         if len(files) > 1:
             sys.exit('في أكتر من ملف لـ %s.%s: %s — سيب واحد بس.' % (pre, ext, files))
         old = files[0]
-        data = open(old, 'rb').read()
-        new = '%s.%s.%s' % (pre, hashlib.md5(data).hexdigest()[:8], ext)
+        new = '%s.%s.%s' % (pre, hashlib.md5(open(old, 'rb').read()).hexdigest()[:8], ext)
         if new != old:
             os.rename(old, new)
             changed.append((old, new))
@@ -34,7 +58,7 @@ for pre in PREFIXES:
             t2 = ref.sub(lambda m: m.group(1) + new, t)
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
-# firebase-config.js: بس رقم إصدار في الرابط
+# firebase-config.js: بس رقم إصدار في الرابط (بتعدّل فيه بإيدك)
 fc = hashlib.md5(open('firebase-config.js', 'rb').read()).hexdigest()[:8]
 for p in pages:
     t = open(p, encoding='utf-8').read()

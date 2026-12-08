@@ -10,7 +10,7 @@
 4. Authentication ← Settings ← User actions ← **اقفل Enable create (sign-up)**.
 5. Authentication ← Settings ← Authorized domains ← ضيف دومين Vercel بتاعك.
 6. Build ← **Firestore Database** ← Create (production mode).
-7. تبويب Rules ← الصق محتوى `firestore.rules` بعد ما تغيّر `PASTE_YOUR_EMAIL` لإيميلك ← Publish.
+7. تبويب Rules ← الصق محتوى `firestore.rules` ← Publish. إيميل المالك (`info.youssef.alaa@gmail.com`) متحط جواه في دالة `owner()`، وبدّله بس لو هتدخل بإيميل تاني.
 8. Project settings ← Your apps ← Web (</>) ← انسخ القيم (apiKey, authDomain, projectId, appId).
 
 ## 2) Cloudinary (لرفع الصور والفيديو)

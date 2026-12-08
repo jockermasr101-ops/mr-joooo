@@ -188,9 +188,9 @@ $('#asave').onclick=function(){if(!db)return;if(Date.now()-(window._ls||0)<2000)
   db.doc('site/config').set(dr).then(function(){cfg=merge(dr);renderAll();msg('اتحفظ ✓');lastSave=new Date()}).catch(function(){msg('الحفظ فشل. تأكد إنك مسجل دخول كمالك الصفحة',1)})};
 $('#admbtn').onclick=openAdm;
 (async function(){
-  if(typeof claude==='undefined'||!claude.use)return;
+  if(typeof cpApi==='undefined'||!cpApi.use)return;
   var user=null;
-  try{user=await claude.use('user');db=await claude.use('db');assets=await claude.use('assets')}catch(e){}
+  try{user=await cpApi.use('user');db=await cpApi.use('db');assets=await cpApi.use('assets')}catch(e){}
   if(db){try{db.doc('site/config').onSnapshot(function(s){if(s.exists){cfg=merge(s.data());renderAll()}},function(){})}catch(e){}}
   try{if(user&&db&&await user.canEdit()){$('#admbtn').hidden=false;canAdm=1;if(location.hash===CP)openAdm()}}catch(e){}
 })();
@@ -238,12 +238,12 @@ function checks(){var A=[];function c(ok,a,e,da,de){A.push({ok:ok,t:T(a,e),d:T(d
   c(!$$('[onclick],[onerror],[onload],[onmouseover]').length&&!$$('a[href^="javascript:"]').length,'مفيش أكواد inline خطيرة','No inline-handler injection points','فحص حي للصفحة دلوقتي','Live scan of the page right now');
   c($$('a[target=_blank]').every(function(a){return /noopener/.test(a.rel)}),'اللينكات الخارجية معزولة (noopener)','External links isolated (noopener)','فحص حي لكل لينك بيفتح تاب جديد','Live check of every new-tab link');
   c(!$$('iframe,object,embed,form').length,'مفيش iframes ولا فورمات مكشوفة','No iframes or open forms','سطح الهجوم أقل','Smaller attack surface');
-  c($$('img,video').every(function(m){var s=m.getAttribute('src')||'';return !s||/^(data:|blob:|\/_blob\/|https:\/\/|media\/)/.test(s)}),'مصادر الصور والفيديو مسموحة بس','Media sources allow-listed','data / https / مرفوعات الموقع بس','data / https / site uploads only');
+  c($$('img,video').every(function(m){var s=m.getAttribute('src')||'';return !s||/^(data:|blob:|\/_blob\/|\/media\/|https:\/\/|media\/)/.test(s)}),'مصادر الصور والفيديو مسموحة بس','Media sources allow-listed','data / https / مرفوعات الموقع بس','data / https / site uploads only');
   c(true,'كل النصوص بتتعقّم قبل العرض','All text escaped before render','حماية من حقن HTML/XSS','Protects against HTML/XSS injection');
   c(true,'التعديل للمالك/المحرر بس (على السيرفر)','Editing is owner/editor only (server-side)','قواعد Firestore بتمنع أي حد غير الأدمن من الكتابة','Database rules block everyone else from writing');
   c(true,'فحص وتنظيف كل مدخلات اللوحة قبل الحفظ','All dashboard input validated before save','أرقام، لينكات، أطوال، وتصنيفات','Numbers, URLs, lengths and categories');
-  c(true,'قفل تلقائي للوحة بعد خمول','Dashboard auto-locks when idle','بعد 15 دقيقة من غير حركة','After 15 minutes of inactivity');
-  c(true,'مفيش تتبّع ولا إعلانات','No trackers or ads','الخطوط وتسجيل دخول الأدمن (Firebase) بس','Only fonts and admin sign-in (Firebase)');
+  c(true,'قفل تلقائي للوحة بعد خمول','Dashboard auto-locks when idle','اللوحة بتتقفل بعد 15 دقيقة، وتسجيل الخروج بعد 30 دقيقة','Panel closes after 15 min, sign-out after 30 min');
+  c(true,'مفيش إعلانات ولا تتبّع لأطراف تانية','No ads or third-party trackers','نشاط الزيارات بيتسجّل عندك بدون بيانات شخصية، والشات (tawk.to) بيتحمّل لما الزائر يطلبه. التفاصيل في صفحة الخصوصية','Visit activity is stored in your own database without personal data; chat (tawk.to) loads only when the visitor asks. See the privacy page');
   return A}
 function certHtml(){var A=checks(),ok=A.filter(function(x){return x.ok}).length,id=hash(A.map(function(x){return +x.ok}).join('')+new Date().toISOString().slice(0,10));
   return '<h3>'+T('شهادة أمان MR JOO','MR JOO Security Certificate')+'</h3><small style="color:var(--sky)">'+new Date().toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'})+' · ID '+id+'</small>'
@@ -295,8 +295,7 @@ document.addEventListener('click',function(){cm(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')cm(false)});
 var th=$('#theme'),SUN=th.innerHTML,MOON='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 function setTh(t,save){R.dataset.theme=t;$$('#seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});th.innerHTML=t==='light'?MOON:SUN;th.setAttribute('aria-label',t==='light'?'Dark mode':'Light mode');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f2f4fb':'#0a1033';if(save){try{localStorage.setItem('mjth',t)}catch(e){}}}
-var st=null;try{st=localStorage.getItem('mjth')}catch(e){}
-setTh(st==='light'?'light':'dark');
+setTh('dark');
 th.onclick=function(){setTh(R.dataset.theme==='light'?'dark':'light',1)};
 function hl(){var e=$('#hover'),w=e.textContent.trim().split(/\s+/);if(w.length>1){var l=w.pop();e.innerHTML=esc(w.join(' '))+' <br><em>'+esc(l)+'</em>'}}
 var _r5=renderAll;renderAll=function(){_r5();hl()};hl();
@@ -324,5 +323,5 @@ cfg.nav=navOk(cfg.nav);document.documentElement.dataset.nav=cfg.nav;
 (function(){
 function note(t){var d=document.getElementById('cpnote');if(!d){d=document.createElement('div');d.id='cpnote';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.className='cpn on';setTimeout(function(){d.className='cpn'},11000)}
 function chk(){if(location.hash!==CP)return;setTimeout(function(){if(!adm.hidden||document.getElementById('cplogin'))return;
- note(window.MJ?'مش قادر أوصل لـ Firebase. اتأكد من النت ومن قيم firebase-config.js، ومن إن دومين موقعك مضاف في Authentication ← Authorized domains.':typeof claude==='undefined'?'لوحة التحكم مش متفعّلة على النسخة دي. على Vercel لازم تملا firebase-config.js (الخطوات في SETUP-AR.md)، ونسخة mrjoo-site.zip نسخة عرض بس.':'اللوحة بتفتح بحساب المالك بس. سجّل دخول على claude.ai بحسابك اللي عمل الصفحة وافتح الرابط تاني.')},2800)}
+ note(window.MJ?'مش قادر أوصل لـ Firebase. اتأكد من النت ومن قيم firebase-config.js، ومن إن دومين موقعك مضاف في Authentication ← Authorized domains.':typeof cpApi==='undefined'?'لوحة التحكم مش متفعّلة. املا firebase-config.js بقيم مشروع Firebase بتاعك (الخطوات في SETUP-AR.md).':'اللوحة بتفتح بحساب المالك أو المشرف بس. سجّل دخول بإيميلك وافتح الرابط تاني.')},2800)}
 chk();addEventListener('hashchange',chk)})();

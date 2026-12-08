@@ -68,7 +68,7 @@ function start(){MJ.watch('inbox',200,function(a,ch){inbox=a.map(ts);badge();if(
 var iv=0,tries=0;iv=setInterval(function(){if(canAdm){clearInterval(iv);start()}else if(++tries>60)clearInterval(iv)},500);
 function redraw(){var y=adm.scrollTop;draw();adm.scrollTop=y}
 function row(m){var w=digits(m.contact),c=/@/.test(m.contact)?'mailto:'+encodeURI(m.contact):w.length>=8?'https://wa.me/'+w:'';
-  return '<div class="ib"><div class="ih"><b>'+esc(m.name)+'</b><span class="pill '+(m.st==='new'?'wr':'ok')+'">'+({'new':'جديد',read:'اتقري',done:'تم'}[m.st]||esc(m.st))+'</span><small>'+fmt(m.d)+' · '+esc(m.service)+'</small></div><div class="im">'+esc(m.msg)+'</div><div class="qa"><span class="ct">'+esc(m.contact)+'</span>'+(c?'<a class="b2" target="_blank" rel="noopener" href="'+esc(c)+'">رد</a>':'')+(m.st==='new'?'<button class="b2" data-y="st:'+m.id+':read">اتقري</button>':'')+(m.st!=='done'?'<button class="b2" data-y="st:'+m.id+':done">تم</button>':'')+'<button class="b2" data-y="del:'+m.id+'">حذف</button></div></div>'}
+  return '<div class="ib"><div class="ih"><b>'+esc(m.name)+'</b><span class="pill '+(m.st==='new'?'wr':'ok')+'">'+({'new':'جديد',read:'اتقري',done:'تم'}[m.st]||esc(m.st))+'</span><small>'+fmt(m.d)+' · '+esc(m.service)+'</small></div><div class="im">'+esc(m.msg)+'</div><div class="qa"><span class="ct">'+esc(m.contact)+'</span>'+(c?'<a class="b2" target="_blank" rel="noopener" href="'+esc(c)+'">رد</a>':'')+(m.st==='new'?'<button class="b2" data-y="st:'+esc(m.id)+':read">اتقري</button>':'')+(m.st!=='done'?'<button class="b2" data-y="st:'+esc(m.id)+':done">تم</button>':'')+'<button class="b2" data-y="del:'+esc(m.id)+'">حذف</button></div></div>'}
 function dInbox(){var L=inbox.filter(function(m){return ifil==='all'||m.st===ifil});
   return '<h3>الطلبات</h3><div class="qa">'+[['all','الكل'],['new','جديد'],['read','اتقري'],['done','تم']].map(function(f){return '<button class="b2" aria-pressed="'+(ifil===f[0])+'" data-y="f:'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div>'+(L.length?L.map(row).join(''):'<p class="mt">مفيش طلبات هنا لسه. أي حد يبعت من فورم الموقع هيظهر هنا فورًا.</p>')}
 function top(map,n){return Object.keys(map).sort(function(a,b){return map[b]-map[a]}).slice(0,n)}
@@ -92,7 +92,7 @@ function dLib(){var M=dr.media=dr.media||[],opt=function(s){return Object.keys(T
    +(man.length?'<h3 style="margin-top:1.2rem">من <code>media/library.json</code> (قراءة بس)</h3>'+man.map(function(m){return '<div class="lr ro"><span>'+TY[m.type][0]+'</span><b>'+esc(m.title)+'</b><code>'+esc(m.url)+'</code></div>'}).join(''):'')}
 var _d=draw;draw=function(){if(tab==='inbox'||tab==='activity'||tab==='library'){$$('#atabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===tab)});$('#admb').innerHTML=(tab==='inbox'?dInbox:tab==='activity'?dAct:dLib)()}else _d()};
 // ===== الأدوار والفريق =====
-var ALLOW={admin:['overview','inbox','activity','library','works','text','sections','security','backup'],staff:['inbox']},team=[],teamOn=0;
+var ALLOW={admin:['overview','inbox','activity','library','works','prices','text','sections','security','backup'],staff:['inbox']},team=[],teamOn=0;
 function role(){return window.__cpRole||''}
 function okTab(t){var r=role();return r==='owner'||(ALLOW[r]||[]).indexOf(t)>=0}
 var RL={admin:'مشرف',staff:'موظف'};
