@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "cafe-identity",
+    "cat": "identity",
+    "year": 2026,
+    "client": "",
+    "featured": true,
+    "title": { "ar": "هوية كافيه", "en": "Cafe identity" },
+    "summary": { "ar": "لوجو وتغليف ومنيو", "en": "Logo, packaging and menu" },
+    "role": { "ar": "لوجو · تغليف · منيو", "en": "Logo · packaging · menu" },
+    "desc": {
+      "ar": "هوية كافيه كاملة: لوجو على شكل حبة بن، وتطبيقه على الكوب والكيس والكارت. نفس العلامة بتشتغل في مقاس صغير على الكوب ومقاس كبير على الواجهة، وبنفس الشكل على المنيو.",
+      "en": "A full cafe identity: a coffee-bean logo applied to the cup, the bag and the card. The same mark holds at cup size and at storefront size, and carries through to the menu."
+    },
+    "images": [
+      { "src": "cafe", "w": 720, "h": 540, "alt": { "ar": "كوب وكيس قهوة وكارت عليه لوجو الكافيه", "en": "Cup, coffee bag and card carrying the cafe logo" } }
+    ],
+    "video": null
+  },
+  {
+    "slug": "burger-night",
+    "cat": "social",
+    "year": 2026,
+    "client": "",
+    "featured": true,
+    "title": { "ar": "منشورات برجر نايت", "en": "Burger Night posts" },
+    "summary": { "ar": "ثلاثة بوسترات لعرض واحد", "en": "Three posters for one offer" },
+    "role": { "ar": "تصميم مطبوع · سوشيال", "en": "Print design · social" },
+    "desc": {
+      "ar": "ثلاثة بوسترات لعرض «برجر نايت» بنفس التكوين والألوان، كل واحد بمقاس مختلف عشان يتطبع ويتنشر من غير ما يتقص منه حاجة.",
+      "en": "Three posters for a burger-night offer, same composition and colours, each in a different size so it prints and posts without anything being cropped off."
+    },
+    "images": [
+      { "src": "resto", "w": 720, "h": 540, "alt": { "ar": "ثلاثة بوسترات برجر نايت بألوان أصفر وأحمر", "en": "Three Burger Night posters in yellow and red" } }
+    ],
+    "video": null
+  },
+  {
+    "slug": "gym-poster",
+    "cat": "print",
+    "year": 2026,
+    "client": "",
+    "featured": true,
+    "title": { "ar": "بوستر جيم", "en": "Gym poster" },
+    "summary": { "ar": "إعلان مطبوع بخطوط عريضة", "en": "A printed ad with heavy type" },
+    "role": { "ar": "تصميم إعلاني", "en": "Ad design" },
+    "desc": {
+      "ar": "بوستر إعلاني للجيم بخطوط عريضة وتباين عالي، الهدف إنه يتقرأ من آخر الشارع مش من على الموبايل بس.",
+      "en": "A gym poster built on heavy type and high contrast, made to be read from across the street, not just on a phone."
+    },
+    "images": [
+      { "src": "gym", "w": 720, "h": 540, "alt": { "ar": "بوستر جيم مكتوب عليه NO EXCUSES", "en": "Gym poster reading NO EXCUSES" } }
+    ],
+    "video": null
+  },
+  {
+    "slug": "color-grade",
+    "cat": "video",
+    "year": 2026,
+    "client": "",
+    "featured": true,
+    "title": { "ar": "تصحيح ألوان", "en": "Colour grading" },
+    "summary": { "ar": "قبل وبعد على إعلان مطعم", "en": "Before and after on a restaurant ad" },
+    "role": { "ar": "مونتاج · تصحيح ألوان", "en": "Editing · colour" },
+    "desc": {
+      "ar": "نفس اللقطة قبل وبعد التصحيح: دفء أكتر في الأكل، تباين أنضف، والتفاصيل باينة في الضل. اسحب الفاصل في النص وشوف الفرق.",
+      "en": "The same frame before and after the grade: warmer food, cleaner contrast, detail held in the shadows. Drag the divider in the middle to see it."
+    },
+    "images": [
+      { "src": "before", "w": 900, "h": 600, "alt": { "ar": "اللقطة قبل تصحيح الألوان", "en": "The frame before colour grading" } },
+      { "src": "after", "w": 900, "h": 600, "alt": { "ar": "اللقطة بعد تصحيح الألوان", "en": "The frame after colour grading" } }
+    ],
+    "video": null,
+    "compare": true
+  },
+  {
+    "slug": "showreel",
+    "cat": "video",
+    "year": 2026,
+    "client": "",
+    "featured": true,
+    "title": { "ar": "ريل تعريفي", "en": "Intro reel" },
+    "summary": { "ar": "سبع ثواني تجمع الشغل", "en": "Seven seconds of work" },
+    "role": { "ar": "مونتاج · موشن", "en": "Editing · motion" },
+    "desc": {
+      "ar": "ريل قصير بيجمع الشغل في سبع ثواني، جاهز للنشر على السوشيال أو يتحط في أول صفحة.",
+      "en": "A short reel that gathers the work into seven seconds, ready for social or for the top of a page."
+    },
+    "images": [
+      { "src": "cover", "w": 720, "h": 405, "alt": { "ar": "إطار من الريل التعريفي", "en": "A frame from the intro reel" } }
+    ],
+    "video": "reel.mp4"
+  }
+]

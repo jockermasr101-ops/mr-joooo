@@ -1,0 +1,75 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.(css|js|woff2|webp|png|jpg|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/firebase-config.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-5TLMi8Dy7iyRvnw4KF3NaScCNhRdqAAtXB7X0CPNHCQ=' 'sha256-6+pnYvuyJzQvfOE/XfXspDMhE3Fujq3sBaVUfWcpnqc=' 'sha256-6oW1JulbwL4BQYMJTWczK8CltNmalUt6RiNvhz5cljg=' 'sha256-BfJ10uhMYFDF+IvaQgBp3l9HqCArfmJ1H7jIHLFKXnc=' 'sha256-Bfd2lErPAfNnt037IGupzKD8WNW2NClyz5JP+y8fnA8=' 'sha256-Boij4oMyOYKlE6agY5atab+0pqhIEjJJhZ7a2yZCIrQ=' 'sha256-Cu3Ue2dHInl+puBeiptbDVsrxOeBR8V4A+21C+HhKmw=' 'sha256-Fp9oA1IJiZgWu5nToW8REbqaspZDBzGUcpva+zq0P/Y=' 'sha256-H9GTAKQUNCaK3BokVRRtzHY/J3dYBxqYsDgANrF7JHc=' 'sha256-HR/gGzTRSHU4EHHFW53qV25CelZnK5A34vDg6KQMcU0=' 'sha256-Ng2+Ub3oTTrsyKqCjLvxYI68dTY8WFh1J1jRZrSF8Z4=' 'sha256-R6VTmjp4w97owXFDDPh1rtp/aGouoXWFeP9gkRhjHak=' 'sha256-YQLxi2x5vNFQ3f7fpfJEh0wKsK+fFYDtStrhlBwmAMA=' 'sha256-axS12F1C9WkVPYYfr9P+UHakXG6W4D5mGE5sylllbbc=' 'sha256-b57jVwvgIrMqkoJwakv1fQ2ygPjfzsviH27G8A/BmmM=' 'sha256-jc7yrx3rvpfjiVtp2IZUfmUxdN5etCeJEj+hTYv9r4I=' 'sha256-np7DALOQdzzw0wEd6F5rj+OzH+AfwJVCu1hBqgPGDvA=' 'sha256-pbGfrsgfsL8dNQDgHanEjYz/dGU3phDSHj2mLmQlAkE=' 'sha256-qHy3BbUqGaTQj6dWN1qP7e9tFTcBTQEoqUXeU/byMpU=' 'sha256-rC7LqtK5WOlu3OUmKb+k1Oe7y6tObPDVFtH33u59+xE=' 'sha256-tGjXptLB37vMWiZN3osZIKPPXqIUAekUGSNRsb2+irs=' 'sha256-u3/qpEyhCX6Y+xN/sKu5CwJM2sBvsjbqWrHyLGl/L1Y=' https://www.gstatic.com https://*.googleapis.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        }
+      ]
+    }
+  ]
+}

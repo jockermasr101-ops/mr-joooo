@@ -1,0 +1,75 @@
+{
+  "_ملاحظة": "ده الملف المركزي لكل حاجة بتتغير بسرعة: اللوجو، الصور، بيانات التواصل، الأسعار، والدومين. تفاصيل كل خانة في docs/CONTENT-AR.md",
+
+  "brand": {
+    "name": "MY AGENCY",
+    "nameAr": "ماي إيجنسي",
+    "domain": "https://my-agency.vercel.app",
+
+    "logo": {
+      "mark":        { "dark": "/assets/img/logo-mark.png",   "light": "/assets/img/logo-mark-white.png" },
+      "word":        { "dark": "/assets/img/logo-word.png",   "light": "/assets/img/logo-word-white.png" },
+      "lockup":      { "dark": "/assets/img/logo-lockup.png", "light": "/assets/img/logo-lockup-white.png" },
+      "favicon":     "/favicon.svg",
+      "appleTouch":  "/assets/img/apple-touch-icon.png"
+    },
+
+    "hero": {
+      "image": "cafe",
+      "altAr": "كوب قهوة وكيس بن وكارت عليه لوجو الكافيه",
+      "altEn": "Coffee cup, bean bag and card carrying the cafe logo"
+    },
+
+    "founder": {
+      "photo": "",
+      "photoAltAr": "صورة يوسف علاء",
+      "photoAltEn": "Youssef Alaa"
+    },
+
+    "og": {
+      "home": "/assets/img/og-home.jpg",
+      "work": "/assets/img/og-work.jpg",
+      "contact": "/assets/img/og-contact.jpg"
+    }
+  },
+
+  "contact": {
+    "whatsapp": "201508949635",
+    "email": "info.youssef.alaa@gmail.com",
+    "locationAr": "قنا، مصر",
+    "locationEn": "Qena, Egypt",
+    "areaAr": "مصر والخليج",
+    "areaEn": "Egypt and the Gulf"
+  },
+
+  "adminEmail": "info.youssef.alaa@gmail.com",
+
+  "prices": {
+    "logo":   { "from": 2000, "unitAr": "للقطعة",  "unitEn": "per item" },
+    "menu":   { "from": null, "unitAr": "للمنيو",  "unitEn": "per menu" },
+    "social": { "from": 70,   "unitAr": "للبوست",  "unitEn": "per post" },
+    "reels":  { "from": 900,  "unitAr": "للفيديو", "unitEn": "per video" },
+    "web":    { "from": null, "unitAr": "للصفحة",  "unitEn": "per page" }
+  },
+
+  "currency": {
+    "base": "EGP",
+    "rates": { "EGP": 1, "SAR": 0.078, "AED": 0.076, "USD": 0.021 },
+    "labels": {
+      "EGP": { "ar": "ج.م", "en": "EGP" },
+      "SAR": { "ar": "ر.س", "en": "SAR" },
+      "AED": { "ar": "د.إ", "en": "AED" },
+      "USD": { "ar": "دولار", "en": "USD" }
+    }
+  },
+
+  "form": {
+    "services": ["logo", "menu", "social", "reels", "web", "other"],
+    "budgets": ["undecided", "b1", "b2", "b3", "b4"]
+  },
+
+  "legal": {
+    "updatedAr": "10 ديسمبر 2026",
+    "updatedEn": "10 December 2026"
+  }
+}

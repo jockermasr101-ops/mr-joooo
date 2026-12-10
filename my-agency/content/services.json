@@ -1,0 +1,151 @@
+[
+  {
+    "slug": "logo",
+    "icon": "logo",
+    "title": {
+      "ar": "لوجو وهوية بصرية",
+      "en": "Logo and visual identity"
+    },
+    "short": {
+      "ar": "لوجو وألوان وخطوط ودليل استخدام.",
+      "en": "Logo, colours, type and a short usage guide."
+    },
+    "desc": {
+      "ar": "بنبدأ من اسم المشروع ونشاطه، ونطلع لوجو بيشتغل على الكوب والواجهة والمنيو. بعدها بنظبط الألوان والخطوط، ونسلّم دليل استخدام مختصر عشان الشكل يفضل ثابت في كل حاجة.",
+      "en": "We start from the name and what the business does, then build a logo that holds up on a cup, a storefront and a menu. Colours and type come next, with a short usage guide so the look stays consistent."
+    },
+    "bullets": {
+      "ar": [
+        "لوجو بثلاث اتجاهات للاختيار",
+        "ألوان وخطوط",
+        "دليل استخدام مختصر",
+        "ملفات جاهزة للطباعة والسوشيال"
+      ],
+      "en": [
+        "Logo with three directions to choose from",
+        "Colour and type system",
+        "Short usage guide",
+        "Files ready for print and social"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "slug": "menu",
+    "icon": "menu",
+    "title": {
+      "ar": "منيوهات",
+      "en": "Menus"
+    },
+    "short": {
+      "ar": "منيو مطبوع ورقمي مرتب وسهل القراية.",
+      "en": "Printed and digital menus that read cleanly."
+    },
+    "desc": {
+      "ar": "بنرتّب الأقسام والأسعار، ونصمّم منيو يتقرأ بسرعة من مسافة، ويطبع على ورق أو يتفتح من الموبايل بالـ QR. بنسلّم نسخة تتعدل بسهولة لما الأسعار تتغير.",
+      "en": "We organise the sections and prices, then design a menu that reads fast from a distance, in print or from a phone via QR. You get an editable version for when prices change."
+    },
+    "bullets": {
+      "ar": [
+        "ترتيب الأقسام والأسعار",
+        "نسخة مطبوعة ونسخة رقمية",
+        "ملف تتعدل فيه بنفسك"
+      ],
+      "en": [
+        "Sections and prices organised",
+        "Print and digital versions",
+        "An editable file you keep"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "slug": "social",
+    "icon": "social",
+    "title": {
+      "ar": "منشورات سوشيال",
+      "en": "Social posts"
+    },
+    "short": {
+      "ar": "بوستات وستوريز جاهزة للنشر.",
+      "en": "Posts and stories ready to publish."
+    },
+    "desc": {
+      "ar": "تصميم بوست أو ستوري بعرض أو منتج، بمقاسات إنستجرام وفيسبوك، وبنفس شكل الهوية عشان الحساب يبان منظم مش مبعتر.",
+      "en": "Post or story design for an offer or a product, sized for Instagram and Facebook, and built on the same identity so the account looks organised."
+    },
+    "bullets": {
+      "ar": [
+        "بوست أو ستوري",
+        "مقاسات إنستجرام وفيسبوك",
+        "ملفات جاهزة للنشر"
+      ],
+      "en": [
+        "Post or story",
+        "Instagram and Facebook sizes",
+        "Files ready to publish"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "slug": "reels",
+    "icon": "reels",
+    "title": {
+      "ar": "مونتاج ريلز",
+      "en": "Reels editing"
+    },
+    "short": {
+      "ar": "قص وتصحيح ألوان وكتابة على الفيديو.",
+      "en": "Cutting, colour and on-screen text."
+    },
+    "desc": {
+      "ar": "بناخد المادة اللي عندك ونقصّها ونظبط الألوان ونكتب الكلام على الفيديو. بنسلّم 9:16 للسوشيال و16:9 لو محتاجها في مكان تاني.",
+      "en": "We take your footage, cut it, grade the colour and add on-screen text. Delivered 9:16 for social, 16:9 if you need it elsewhere."
+    },
+    "bullets": {
+      "ar": [
+        "قص وتنسيق",
+        "تصحيح ألوان",
+        "كتابة على الفيديو",
+        "تسليم 9:16 و16:9"
+      ],
+      "en": [
+        "Cut and pacing",
+        "Colour grading",
+        "On-screen text",
+        "9:16 and 16:9 delivery"
+      ]
+    },
+    "featured": true
+  },
+  {
+    "slug": "web",
+    "icon": "web",
+    "title": {
+      "ar": "صفحات HTML",
+      "en": "HTML pages"
+    },
+    "short": {
+      "ar": "صفحة سريعة للمنيو أو العرض.",
+      "en": "A fast page for your menu or offer."
+    },
+    "desc": {
+      "ar": "صفحة واحدة خفيفة تفتح بسرعة على الموبايل، تعرض المنيو أو العرض أو الأعمال، وتشتغل من غير لوحة تحكم معقدة.",
+      "en": "One light page that loads fast on a phone, showing your menu, offer or work, without a complicated admin behind it."
+    },
+    "bullets": {
+      "ar": [
+        "تفتح بسرعة على الموبايل",
+        "عربي وإنجليزي",
+        "جاهزة للفهرسة في جوجل"
+      ],
+      "en": [
+        "Fast on mobile",
+        "Arabic and English",
+        "Ready for Google indexing"
+      ]
+    },
+    "featured": true
+  }
+]

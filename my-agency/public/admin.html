@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم — MY AGENCY</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101A4D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/styles.8f32f105.css">
+<link rel="stylesheet" href="/assets/css/admin.f5909cc5.css">
+<script src="/assets/js/theme.8c95da79.js"></script>
+<script src="/firebase-config.js"></script>
+<script src="/assets/js/admin.0fe39b72.js" defer></script>
+</head>
+<body class="admin">
+<div class="admin__bar">
+  <div class="wrap admin__bar-in">
+    <a class="brand brand--footer" href="/" aria-label="MY AGENCY">
+      <img class="brand__lockup" src="/assets/img/logo-lockup-white.png" alt="MY AGENCY" width="200" height="150">
+      <span class="brand__sub">لوحة التحكم</span></a>
+    <div class="admin__bar-actions">
+      <span class="admin__who" data-who hidden></span>
+      <a class="btn btn--sm" href="/">الموقع</a>
+      <button class="btn btn--sm" type="button" data-signout hidden>خروج</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap admin__main">
+
+  <section id="login-view" class="admin__login">
+    <div class="admin__card">
+      <h1 class="h3">دخول لوحة التحكم</h1>
+      <p class="small body-muted mt-8">بإيميل المالك وكلمة السر اللي عملتهم في Firebase.</p>
+      <form id="login-form" class="mt-24" novalidate>
+        <div class="field">
+          <label class="field__label" for="login-email">الإيميل</label>
+          <input class="input" id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-pass">كلمة السر</label>
+          <input class="input" id="login-pass" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="alert alert--err" id="login-err" data-show="false" role="alert"></div>
+        <button class="btn btn--primary btn--block" type="submit" id="login-btn">دخول</button>
+      </form>
+      <p class="form-note" id="setup-note" hidden></p>
+    </div>
+  </section>
+
+  <section id="dash-view" hidden>
+    <div class="admin__stats">
+      <div class="admin__stat"><span class="admin__stat-k">كل الطلبات</span><span class="admin__stat-v" data-stat="total">0</span></div>
+      <div class="admin__stat"><span class="admin__stat-k">جديد</span><span class="admin__stat-v" data-stat="new">0</span></div>
+      <div class="admin__stat"><span class="admin__stat-k">آخر 7 أيام</span><span class="admin__stat-v" data-stat="week">0</span></div>
+    </div>
+
+    <div class="admin__toolbar">
+      <div class="filters" id="filters">
+        <button class="chip" type="button" data-status="all" aria-pressed="true">الكل <span class="chip__n">0</span></button>
+        <button class="chip" type="button" data-status="new" aria-pressed="false">جديد <span class="chip__n">0</span></button>
+        <button class="chip" type="button" data-status="read" aria-pressed="false">مقروء <span class="chip__n">0</span></button>
+        <button class="chip" type="button" data-status="done" aria-pressed="false">منتهي <span class="chip__n">0</span></button>
+        <button class="chip" type="button" data-status="archived" aria-pressed="false">الأرشيف <span class="chip__n">0</span></button>
+      </div>
+      <div class="admin__tools">
+        <input class="input" id="search" type="search" placeholder="دوّر بالاسم أو الرقم أو نص الرسالة" aria-label="بحث">
+        <button class="btn btn--sm" type="button" id="export">تصدير CSV</button>
+      </div>
+    </div>
+
+    <div class="admin__state" id="loading">جاري تحميل الطلبات…</div>
+    <div class="admin__state" id="empty" hidden>مفيش طلبات هنا لسه. أول ما حد يبعت بريف هيظهر في القايمة.</div>
+    <div class="admin__state admin__state--err" id="error" hidden></div>
+
+    <div class="admin__list" id="list" aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-show="false"></div>
+
+<div class="admin__dialog" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="admin__dialog-in">
+    <div class="admin__dialog-top">
+      <h2 class="h3" id="detail-title">طلب</h2>
+      <button class="icon-btn" type="button" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <div class="admin__dialog-body">
+      <dl class="admin__dl">
+        <dt>الاسم</dt><dd data-d="name"></dd>
+        <dt>التواصل</dt><dd data-d="contact"></dd>
+        <dt>نوع الشغل</dt><dd data-d="service"></dd>
+        <dt>الميزانية</dt><dd data-d="budget"></dd>
+        <dt>الوقت</dt><dd data-d="date"></dd>
+      </dl>
+      <div class="admin__msg" data-d="message"></div>
+      <div class="admin__note">
+        <label class="field__label" for="f-note">ملاحظة (لك بس)</label>
+        <textarea class="textarea" id="f-note" data-note maxlength="600" rows="2" placeholder="مثال: اتفقنا على 3,000، مستني العربون."></textarea>
+        <button class="btn btn--sm" type="button" data-save-note>حفظ الملاحظة</button>
+      </div>
+      <div class="admin__actions">
+        <a class="btn btn--sm btn--primary" data-d="wa" target="_blank" rel="noopener">رد على واتساب</a>
+        <a class="btn btn--sm" data-d="mail" hidden>رد بإيميل</a>
+        <button class="btn btn--sm" type="button" data-mark="read">علّمه مقروء</button>
+        <button class="btn btn--sm" type="button" data-mark="done">علّمه منتهي</button>
+        <button class="btn btn--sm" type="button" data-archive>أرشفة</button>
+        <button class="btn btn--sm" type="button" data-unarchive hidden>رجّعه من الأرشيف</button>
+        <button class="btn btn--sm btn--danger" type="button" data-delete hidden>حذف نهائي</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

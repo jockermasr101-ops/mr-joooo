@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mr-joo57.vercel.app/sitemap.xml

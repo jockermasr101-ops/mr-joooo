@@ -1,4 +1,0 @@
-Contact: mailto:info.youssef.alaa@gmail.com
-Expires: 2027-11-30T00:00:00.000Z
-Preferred-Languages: ar, en
-Canonical: https://mr-joo57.vercel.app/.well-known/security.txt
